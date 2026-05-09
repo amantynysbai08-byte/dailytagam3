@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Tagam — Save Food, Save Planet</title>
+<style>
+/* ── UNIFIED SINGLE-PHONE LAYOUT OVERRIDE ── */
+/* Status bar adapts to screen context */
+.screen-container.biz-mode #status-bar-cust { background: transparent; }
+.screen-container.biz-mode #status-bar-cust .time { color: #fff; }
+.screen-container.biz-mode #status-bar-cust .icons { color: #fff; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --orange: #FF8A00;
+  --orange-light: #FFB347;
+  --orange-pale: #FFF3E0;
+  --green: #22C55E;
+  --green-light: #86EFAC;
+  --green-pale: #F0FDF4;
+  --white: #FFFFFF;
+  --bg: #F8F9FA;
+  --card: #FFFFFF;
+  --text: #1A1A2E;
+  --text-2: #64748B;
+  --text-3: #94A3B8;
+  --border: #E2E8F0;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --nav-h: 72px;
+
+  /* Business theme */
+  --biz-bg: #0F1117;
+  --biz-surface: #1A1D27;
+  --biz-card: #20243A;
+  --biz-border: rgba(255,255,255,0.08);
+  --biz-text: #F0F2F8;
+  --biz-text-2: #8B92A8;
+  --biz-accent: #6C63FF;
+  --biz-accent-2: #00D4AA;
+  --biz-orange: #FF8A00;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #1A1A2E;
+  background-image: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.15) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 20%, rgba(255,138,0,0.1) 0%, transparent 50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ── PHONE FRAME ── */
+.phone-wrap {
+  position: relative;
+  width: 393px;
+  flex-shrink: 0;
+}
+
+.phone-label {
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 12px;
+}
+
+.phone-frame {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  background: #1C1C1E;
+  border-radius: 54px;
+  box-shadow:
+    0 0 0 2px #3A3A3C,
+    0 0 0 4px #1C1C1E,
+    0 30px 80px rgba(0,0,0,0.6),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 140px;
+  width: 3px;
+  height: 36px;
+  background: #3A3A3C;
+  border-radius: 2px 0 0 2px;
+  box-shadow: 0 50px 0 #3A3A3C, 0 100px 0 #3A3A3C;
+  z-index: 10;
+}
+.phone-frame::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 160px;
+  width: 3px;
+  height: 64px;
+  background: #3A3A3C;
+  border-radius: 0 2px 2px 0;
+  z-index: 10;
+}
+
+.dynamic-island {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 34px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 100;
+}
+
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 8px;
+  z-index: 99;
+  pointer-events: none;
+}
+.status-bar .time { font-size: 15px; font-weight: 600; color: var(--text); font-family: 'Sora', sans-serif; }
+.status-bar .icons { display: flex; gap: 6px; align-items: center; color: var(--text); font-size: 12px; }
+.status-bar.dark .time { color: #fff; }
+.status-bar.dark .icons { color: #fff; }
+
+.screen-container {
+  position: absolute;
+  inset: 0;
+  border-radius: 54px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  border-radius: 54px;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+}
+.screen.active { display: flex; }
+
+.screen-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-top: 56px;
+}
+.screen-body::-webkit-scrollbar { display: none; }
+
+/* ── TRANSITIONS ── */
+@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideInLeft  { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeUp       { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes scaleIn      { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes slideUp      { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes pulse-ring   { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes spinFade     { from { transform: rotate(0deg) scale(0.8); opacity: 0; } to { transform: rotate(360deg) scale(1); opacity: 1; } }
+
+.screen.slide-in  { animation: slideInRight 0.35s cubic-bezier(.25,.46,.45,.94) forwards; }
+.screen.slide-back { animation: slideInLeft 0.35s cubic-bezier(.25,.46,.45,.94) forwards; }
+.screen.fade-up   { animation: fadeUp 0.4s ease forwards; }
+.screen.scale-in  { animation: scaleIn 0.3s ease forwards; }
+
+/* ── SPLASH ── */
+#splash {
+  background: linear-gradient(150deg, #FFF8F0 0%, #F0FDF4 50%, #FFF8F0 100%);
+}
+#splash .screen-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 56px 32px 48px;
+}
+/* ── SPLASH LOGO — enlarged & branded ── */
+.splash-logo {
+  width: 140px; height: 140px;
+  background: linear-gradient(145deg, #FF9A1A, #FF6B00 60%, #E85D00);
+  border-radius: 40px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 70px;
+  box-shadow:
+    0 20px 60px rgba(255,138,0,0.45),
+    0 0 0 6px rgba(255,138,0,0.15),
+    inset 0 2px 0 rgba(255,255,255,0.25);
+  margin-bottom: 28px;
+  animation: scaleIn 0.7s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+  transform-style: preserve-3d;
+}
+.splash-logo::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 54px;
+  border: 2px solid rgba(255,138,0,0.18);
+  animation: pulse-ring 2.2s ease infinite;
+}
+.splash-logo::after {
+  content: '';
+  position: absolute;
+  inset: -28px;
+  border-radius: 68px;
+  border: 1.5px solid rgba(255,138,0,0.08);
+  animation: pulse-ring 2.2s ease 0.5s infinite;
+}
+.splash-title { font-family: 'Sora', sans-serif; font-size: 36px; font-weight: 800; color: var(--text); text-align: center; animation: fadeUp 0.6s 0.2s ease both; }
+.splash-title span { color: var(--orange); }
+.splash-tagline { font-size: 15px; color: var(--text-2); text-align: center; margin-top: 10px; margin-bottom: 40px; animation: fadeUp 0.6s 0.35s ease both; }
+.splash-img {
+  width: 220px; height: 160px;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 40px;
+  animation: fadeUp 0.6s 0.45s ease both;
+  box-shadow: var(--shadow);
+}
+.splash-img img { width: 100%; height: 100%; object-fit: cover; }
+.splash-stats { display: flex; gap: 16px; margin-bottom: 40px; animation: fadeUp 0.6s 0.5s ease both; }
+.splash-stat { background: white; border-radius: var(--radius-sm); padding: 12px 16px; text-align: center; box-shadow: var(--shadow); }
+.splash-stat .num { font-size: 18px; font-weight: 800; color: var(--orange); }
+.splash-stat .lbl { font-size: 10px; color: var(--text-2); margin-top: 2px; }
+
+/* ── BUTTONS ── */
+.btn {
+  width: 100%; padding: 16px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: linear-gradient(135deg, var(--orange), #FF6B00); color: white; box-shadow: 0 8px 24px rgba(255,138,0,0.35); }
+.btn-primary:hover { box-shadow: 0 12px 32px rgba(255,138,0,0.45); }
+.btn-secondary { background: white; color: var(--text); border: 1.5px solid var(--border); }
+.btn-green { background: linear-gradient(135deg, var(--green), #16A34A); color: white; box-shadow: 0 8px 24px rgba(34,197,94,0.3); }
+.btn-outline-orange { background: transparent; color: var(--orange); border: 1.5px solid var(--orange); }
+.btn-sm { padding: 10px 20px; width: auto; font-size: 13px; border-radius: 10px; }
+.btn-biz { background: linear-gradient(135deg, var(--biz-accent), #9C67F5); color: white; box-shadow: 0 8px 24px rgba(108,99,255,0.35); }
+
+/* ── AUTH ── */
+#auth .screen-body { padding: 56px 28px 40px; display: flex; flex-direction: column; }
+.auth-tab-row { display: flex; background: #F1F5F9; border-radius: var(--radius-sm); padding: 4px; margin-bottom: 28px; }
+.auth-tab { flex: 1; padding: 10px; text-align: center; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.25s; color: var(--text-2); }
+.auth-tab.active { background: white; color: var(--text); box-shadow: var(--shadow); }
+.auth-form { display: none; flex-direction: column; gap: 14px; }
+.auth-form.active { display: flex; }
+.input-group { position: relative; }
+.input-group i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-3); font-size: 16px; }
+.input-group input {
+  width: 100%; padding: 14px 14px 14px 44px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 14px;
+  color: var(--text); background: white; outline: none;
+  transition: border 0.2s;
+}
+.input-group input:focus { border-color: var(--orange); }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--text-3); font-size: 13px; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.social-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: white; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text); transition: all 0.2s; }
+.social-btn:hover { background: var(--bg); }
+.role-choice { display: flex; gap: 12px; margin-top: 8px; }
+.role-card { flex: 1; padding: 16px; border: 2px solid var(--border); border-radius: var(--radius-sm); text-align: center; cursor: pointer; transition: all 0.2s; }
+.role-card.active { border-color: var(--orange); background: var(--orange-pale); }
+.role-card .icon { font-size: 28px; margin-bottom: 6px; }
+.role-card .label { font-size: 13px; font-weight: 600; color: var(--text); }
+.role-card .sub { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+.input-error { border-color: #EF4444 !important; background: #FFF5F5 !important; }
+.role-error { outline: 2px solid #EF4444; border-radius: var(--radius-sm); }
+.auth-error-msg { display:none; background:#FFF1F1; border:1.5px solid #FCA5A5; border-radius:10px; padding:10px 14px; font-size:12px; color:#DC2626; font-weight:600; text-align:center; }
+.auth-error-msg.show { display:block; }
+
+/* ── PREFERENCES ── */
+#prefs .screen-body { padding: 56px 24px 32px; }
+.pref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 32px; }
+.pref-card { background: white; border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 20px 14px; text-align: center; cursor: pointer; transition: all 0.25s; }
+.pref-card.selected { border-color: var(--orange); background: var(--orange-pale); }
+.pref-card .emoji { font-size: 32px; margin-bottom: 8px; }
+.pref-card .name { font-size: 13px; font-weight: 600; color: var(--text); }
+
+/* ── SECTION HEADER ── */
+.section-header { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 12px; }
+.section-header h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+.see-all { font-size: 13px; color: var(--orange); font-weight: 600; cursor: pointer; }
+
+/* ── HOME ── */
+#home .screen-body { padding: 56px 0 var(--nav-h); }
+.home-header { padding: 16px 20px 20px; background: linear-gradient(135deg, #FFF8F0 0%, #F0FDF4 100%); border-radius: 0 0 28px 28px; margin-bottom: 4px; }
+.home-greeting { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.greeting-text .hi { font-size: 13px; color: var(--text-2); }
+.greeting-text .name { font-size: 18px; font-weight: 800; color: var(--text); }
+.header-icons { display: flex; gap: 10px; }
+.icon-btn { width: 40px; height: 40px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow); color: var(--text); font-size: 16px; position: relative; }
+.badge { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; background: var(--orange); border-radius: 50%; font-size: 9px; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid var(--bg); }
+.search-bar { display: flex; align-items: center; gap: 10px; background: white; border-radius: var(--radius-sm); padding: 12px 16px; box-shadow: var(--shadow); }
+.search-bar i { color: var(--text-3); }
+.search-bar input { border: none; outline: none; flex: 1; font-family: inherit; font-size: 14px; color: var(--text); background: transparent; }
+.search-bar input::placeholder { color: var(--text-3); }
+.impact-banner { margin: 16px 20px 0; background: linear-gradient(135deg, var(--orange), #FF6B00); border-radius: var(--radius); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; color: white; cursor: pointer; }
+.impact-banner .left .label { font-size: 12px; opacity: 0.9; }
+.impact-banner .left .num { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.impact-banner .left .sub { font-size: 11px; opacity: 0.8; }
+.impact-banner .right { font-size: 44px; }
+.h-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.h-scroll::-webkit-scrollbar { display: none; }
+.cat-pill { flex-shrink: 0; padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; background: white; color: var(--text-2); border: 1.5px solid var(--border); white-space: nowrap; }
+.cat-pill.active { background: var(--orange); color: white; border-color: var(--orange); }
+.food-card { flex-shrink: 0; width: 200px; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s; }
+.food-card:active { transform: scale(0.97); }
+.food-card-img { width: 100%; height: 120px; background: linear-gradient(135deg, #FFF3E0, #F0FDF4); display: flex; align-items: center; justify-content: center; font-size: 52px; position: relative; overflow: hidden; }
+.food-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.food-card-badge { position: absolute; top: 10px; left: 10px; background: var(--orange); color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 50px; }
+.food-card-badge.green { background: var(--green); }
+.food-card-body { padding: 12px; }
+.food-card-body h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.food-card-body .rest { font-size: 12px; color: var(--text-2); margin-bottom: 8px; }
+.food-card-footer { display: flex; justify-content: space-between; align-items: center; }
+.price-row .old { font-size: 11px; color: var(--text-3); text-decoration: line-through; }
+.price-row .new { font-size: 15px; font-weight: 800; color: var(--orange); }
+.timer { font-size: 11px; color: var(--text-2); display: flex; align-items: center; gap: 4px; }
+.timer i { color: var(--orange); }
+.rest-card { background: white; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px; cursor: pointer; transition: transform 0.2s; margin: 0 20px; }
+.rest-card + .rest-card { margin-top: 10px; }
+.rest-card:active { transform: scale(0.98); }
+.rest-avatar { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, var(--orange-pale), var(--green-pale)); display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; overflow: hidden; }
+.rest-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.rest-info { flex: 1; }
+.rest-info h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+.rest-info .meta { font-size: 12px; color: var(--text-2); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.rest-info .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-3); }
+.rest-deals { text-align: right; }
+.rest-deals .count { font-size: 16px; font-weight: 800; color: var(--orange); }
+.rest-deals .lbl { font-size: 11px; color: var(--text-2); }
+
+/* ── EXPLORE SCREEN ── */
+#explore .screen-body { padding: 56px 20px var(--nav-h); }
+.explore-filter-row { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+.filter-pill { flex-shrink: 0; padding: 7px 14px; background: white; border: 1.5px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 600; color: var(--text-2); cursor: pointer; transition: all 0.2s; }
+.filter-pill.active { background: var(--orange); color: white; border-color: var(--orange); }
+.explore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.explore-card { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s; }
+.explore-card:active { transform: scale(0.97); }
+.explore-card-img { height: 100px; background: linear-gradient(135deg, #FFF3E0, #F0FDF4); display: flex; align-items: center; justify-content: center; font-size: 40px; position: relative; overflow: hidden; }
+.explore-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.explore-card-body { padding: 10px; }
+.explore-card-body h4 { font-size: 13px; font-weight: 700; color: var(--text); }
+.explore-card-body .rest { font-size: 11px; color: var(--text-2); margin: 2px 0; }
+.explore-card-body .price-new { font-size: 13px; font-weight: 800; color: var(--orange); }
+
+/* ── NOTIFICATIONS SCREEN ── */
+#notifications .screen-body { padding: 56px 20px var(--nav-h); }
+.notif-item { display: flex; gap: 12px; padding: 14px; background: white; border-radius: var(--radius-sm); margin-bottom: 10px; box-shadow: var(--shadow); cursor: pointer; }
+.notif-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.notif-icon.orange { background: var(--orange-pale); }
+.notif-icon.green { background: var(--green-pale); }
+.notif-icon.blue { background: #EFF6FF; }
+.notif-info h4 { font-size: 13px; font-weight: 700; color: var(--text); }
+.notif-info p { font-size: 12px; color: var(--text-2); margin-top: 2px; line-height: 1.4; }
+.notif-info .time { font-size: 11px; color: var(--text-3); margin-top: 4px; }
+.notif-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+
+/* ── ALL DEALS SCREEN ── */
+#all-deals .screen-body { padding: 56px 20px var(--nav-h); }
+.deal-list-item { display: flex; gap: 12px; background: white; border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); margin-bottom: 10px; cursor: pointer; }
+.deal-list-img { width: 72px; height: 72px; border-radius: 14px; background: linear-gradient(135deg, #FFF3E0, #F0FDF4); display: flex; align-items: center; justify-content: center; font-size: 34px; flex-shrink: 0; overflow: hidden; }
+.deal-list-img img { width: 100%; height: 100%; object-fit: cover; }
+.deal-list-info { flex: 1; }
+.deal-list-info h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+.deal-list-info .rest { font-size: 12px; color: var(--text-2); }
+.deal-list-info .price-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.deal-list-badge { font-size: 10px; font-weight: 700; background: var(--orange); color: white; padding: 3px 8px; border-radius: 50px; }
+
+/* ── ALL RESTAURANTS SCREEN ── */
+#all-restaurants .screen-body { padding: 56px 20px var(--nav-h); }
+
+/* ── ORDER HISTORY ── */
+#order-history .screen-body { padding: 56px 20px var(--nav-h); }
+.order-item { background: white; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); margin-bottom: 10px; cursor: pointer; }
+.order-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.order-item-top h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+.order-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 50px; }
+.order-status.completed { background: var(--green-pale); color: var(--green); }
+.order-status.pending { background: var(--orange-pale); color: var(--orange); }
+.order-item-footer { display: flex; justify-content: space-between; align-items: center; }
+.order-item-footer .date { font-size: 12px; color: var(--text-2); }
+.order-item-footer .price { font-size: 14px; font-weight: 800; color: var(--orange); }
+
+/* ── ECO IMPACT ── */
+#eco-impact .screen-body { padding: 56px 20px var(--nav-h); }
+.eco-hero { background: linear-gradient(135deg, var(--green), #16A34A); border-radius: var(--radius); padding: 24px; color: white; text-align: center; margin-bottom: 20px; }
+.eco-hero .big-num { font-size: 48px; font-weight: 800; }
+.eco-hero .unit { font-size: 16px; opacity: 0.9; }
+.eco-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.eco-stat { background: white; border-radius: var(--radius-sm); padding: 16px; box-shadow: var(--shadow); text-align: center; }
+.eco-stat .icon { font-size: 28px; margin-bottom: 6px; }
+.eco-stat .val { font-size: 20px; font-weight: 800; color: var(--green); }
+.eco-stat .lbl { font-size: 11px; color: var(--text-2); }
+
+/* ── FOOD DETAIL ── */
+#detail .screen-body { padding: 0; }
+.detail-hero { height: 240px; background: linear-gradient(135deg, #FFF3E0, #F0FDF4); display: flex; align-items: center; justify-content: center; font-size: 100px; position: relative; overflow: hidden; }
+.detail-hero img { width: 100%; height: 100%; object-fit: cover; }
+.detail-hero .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3)); }
+.back-btn { position: absolute; top: 66px; left: 20px; width: 40px; height: 40px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow); color: var(--text); font-size: 16px; z-index: 10; }
+.back-btn-inline { position: static; width: 36px; height: 36px; background: var(--bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); font-size: 14px; flex-shrink: 0; }
+.detail-body { padding: 20px 20px 100px; }
+.detail-title-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.detail-title-row h2 { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); flex: 1; }
+.heart-btn { width: 40px; height: 40px; border-radius: 12px; background: #FFF0F0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #EF4444; font-size: 18px; flex-shrink: 0; }
+.detail-rest { font-size: 13px; color: var(--text-2); margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; }
+.tag-orange { background: var(--orange-pale); color: var(--orange); }
+.tag-green { background: var(--green-pale); color: var(--green); }
+.tags-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.info-card { background: var(--bg); border-radius: var(--radius-sm); padding: 14px; }
+.info-card .ic { font-size: 20px; margin-bottom: 6px; }
+.info-card .val { font-size: 15px; font-weight: 700; color: var(--text); }
+.info-card .lbl { font-size: 11px; color: var(--text-2); }
+.coupon-card { background: linear-gradient(135deg, #FFF8F0, #FFF3E0); border: 2px dashed var(--orange-light); border-radius: var(--radius); padding: 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.coupon-icon { font-size: 32px; }
+.coupon-text h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+.coupon-text p { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+.coupon-code { margin-left: auto; background: var(--orange); color: white; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+.bottom-bar { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px 28px; background: white; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 16px; }
+.price-display .old { font-size: 12px; color: var(--text-3); text-decoration: line-through; }
+.price-display .new { font-size: 22px; font-weight: 800; color: var(--orange); }
+
+/* ── QUANTITY CONTROL IN DETAIL ── */
+.qty-detail { display: flex; align-items: center; gap: 14px; background: var(--bg); border-radius: var(--radius-sm); padding: 10px 16px; margin-bottom: 20px; }
+.qty-detail .qty-btn { width: 36px; height: 36px; border-radius: 10px; background: white; border: 1.5px solid var(--border); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: var(--text); font-weight: 700; transition: all 0.15s; }
+.qty-detail .qty-btn:active { transform: scale(0.9); background: var(--orange-pale); }
+.qty-detail .qty-num { font-size: 18px; font-weight: 800; color: var(--text); flex: 1; text-align: center; }
+.qty-detail .qty-total { font-size: 16px; font-weight: 800; color: var(--orange); }
+
+/* ── CART ── */
+#cart .screen-body { padding: 56px 20px 120px; }
+.page-title { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 20px; }
+.cart-item { background: white; border-radius: var(--radius); padding: 14px; display: flex; align-items: center; gap: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.cart-item-img { width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, var(--orange-pale), var(--green-pale)); display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; overflow: hidden; }
+.cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+.cart-item-info .rest { font-size: 12px; color: var(--text-2); }
+.qty-ctrl { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.qty-btn { width: 28px; height: 28px; border-radius: 8px; background: var(--bg); border: 1.5px solid var(--border); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--text); font-weight: 700; transition: all 0.15s; }
+.qty-btn:active { background: var(--orange-pale); border-color: var(--orange); transform: scale(0.9); }
+.qty-num { font-size: 14px; font-weight: 700; color: var(--text); min-width: 20px; text-align: center; }
+.item-price { font-size: 15px; font-weight: 800; color: var(--orange); }
+.summary-card { background: white; border-radius: var(--radius); padding: 18px; margin-top: 16px; box-shadow: var(--shadow); }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; }
+.summary-row .label { color: var(--text-2); }
+.summary-row .val { font-weight: 600; color: var(--text); }
+.summary-row .val.green { color: var(--green); }
+.summary-row .val.orange { color: var(--orange); }
+.summary-divider { height: 1px; background: var(--border); margin: 12px 0; }
+.summary-total { font-size: 16px; font-weight: 800; }
+.bonus-row { background: var(--green-pale); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; align-items: center; gap: 10px; margin: 16px 0; }
+.bonus-row i { color: var(--green); }
+.bonus-row span { font-size: 13px; color: var(--text); font-weight: 600; }
+
+/* ── CHECKOUT / PAYMENT ── */
+#checkout .screen-body { padding: 56px 20px 120px; }
+.checkout-section { background: white; border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.checkout-section h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+.card-visual {
+  background: linear-gradient(135deg, #1A1A2E 0%, #2D2D5E 100%);
+  border-radius: 16px; padding: 20px; margin-bottom: 16px; color: white; position: relative; overflow: hidden;
+}
+.card-visual::before { content: ''; position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+.card-visual::after { content: ''; position: absolute; bottom: -20px; left: 30px; width: 80px; height: 80px; background: rgba(255,255,255,0.04); border-radius: 50%; }
+.card-chip { width: 36px; height: 28px; background: linear-gradient(135deg, #E8C96D, #C9A227); border-radius: 6px; margin-bottom: 16px; }
+.card-number { font-size: 15px; font-weight: 600; letter-spacing: 0.2em; margin-bottom: 12px; }
+.card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.card-bottom .label { font-size: 9px; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.1em; }
+.card-bottom .val { font-size: 13px; font-weight: 600; }
+.card-brand { font-size: 22px; font-style: italic; font-weight: 800; opacity: 0.8; }
+.payment-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; color: var(--text); background: var(--bg); outline: none; transition: border 0.2s; margin-bottom: 10px; }
+.payment-input:focus { border-color: var(--orange); background: white; }
+.payment-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.payment-method-row { display: flex; gap: 10px; margin-bottom: 14px; }
+.payment-method { flex: 1; padding: 10px; border: 2px solid var(--border); border-radius: var(--radius-sm); text-align: center; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text-2); transition: all 0.2s; }
+.payment-method.active { border-color: var(--orange); color: var(--orange); background: var(--orange-pale); }
+.checkout-summary { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+.checkout-summary .lbl { color: var(--text-2); }
+.checkout-summary .val { font-weight: 600; }
+.checkout-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin-top: 12px; }
+.checkout-total .val { color: var(--orange); }
+
+/* ── PROFILE ── */
+#profile .screen-body { padding: 56px 20px 100px; }
+.profile-hero { background: linear-gradient(135deg, #FFF8F0, #F0FDF4); border-radius: var(--radius); padding: 24px 20px; text-align: center; margin-bottom: 20px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), #FF6B00); display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 12px; color: white; font-weight: 700; box-shadow: 0 8px 24px rgba(255,138,0,0.3); }
+.profile-name { font-size: 18px; font-weight: 800; color: var(--text); }
+.profile-email { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+.impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.impact-item { background: white; border-radius: 12px; padding: 12px 8px; text-align: center; }
+.impact-item .num { font-size: 18px; font-weight: 800; color: var(--orange); }
+.impact-item .lbl { font-size: 10px; color: var(--text-2); margin-top: 2px; }
+.bonus-card { background: linear-gradient(135deg, var(--orange), #FF6B00); border-radius: var(--radius); padding: 20px; color: white; margin-bottom: 16px; }
+.bonus-card .lbl { font-size: 13px; opacity: 0.9; }
+.bonus-card .pts { font-size: 32px; font-weight: 800; }
+.bonus-card .sub { font-size: 12px; opacity: 0.8; }
+.coupon-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.coupon-item { background: white; border-radius: var(--radius-sm); padding: 14px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); }
+.coupon-item .badge-emoji { font-size: 28px; }
+.coupon-item .info h4 { font-size: 13px; font-weight: 700; color: var(--text); }
+.coupon-item .info p { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+.coupon-item .code-badge { margin-left: auto; background: var(--orange-pale); color: var(--orange); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+.menu-list { display: flex; flex-direction: column; gap: 2px; }
+.menu-item { background: white; border-radius: var(--radius-sm); padding: 14px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: background 0.2s; }
+.menu-item:active { background: var(--bg); }
+.menu-item .ic { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.menu-item .ic.orange { background: var(--orange-pale); }
+.menu-item .ic.green { background: var(--green-pale); }
+.menu-item .ic.blue { background: #EFF6FF; }
+.menu-item span { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+.menu-item .arrow { color: var(--text-3); }
+
+/* ── BOTTOM NAV (Customer) ── */
+.bottom-nav { position: absolute; bottom: 0; left: 0; right: 0; height: var(--nav-h); background: white; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-around; padding: 0 8px 8px; z-index: 50; }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 8px 0; transition: all 0.2s; }
+.nav-item i { font-size: 20px; color: var(--text-3); transition: color 0.2s; }
+.nav-item span { font-size: 10px; font-weight: 600; color: var(--text-3); transition: color 0.2s; }
+.nav-item.active i { color: var(--orange); }
+.nav-item.active span { color: var(--orange); }
+.nav-center { width: 52px; height: 52px; background: linear-gradient(135deg, var(--orange), #FF6B00); border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 20px rgba(255,138,0,0.35); margin-top: -12px; }
+.nav-center i { color: white; font-size: 22px; }
+
+/* ─────────────────────────────────────────────
+   BUSINESS APP STYLES (completely separate)
+───────────────────────────────────────────── */
+.biz-screen { background: var(--biz-bg) !important; }
+.biz-screen .screen-body { background: var(--biz-bg); }
+.biz-screen .status-bar .time { color: var(--biz-text); }
+.biz-screen .status-bar .icons { color: var(--biz-text); }
+
+.biz-top-bar {
+  background: var(--biz-surface);
+  border-bottom: 1px solid var(--biz-border);
+  padding: 16px 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.biz-top-bar .title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: var(--biz-text); }
+.biz-top-bar .subtitle { font-size: 12px; color: var(--biz-text-2); margin-top: 1px; }
+.biz-icon-btn { width: 38px; height: 38px; background: var(--biz-card); border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--biz-text-2); font-size: 15px; border: 1px solid var(--biz-border); position: relative; }
+.biz-badge { position: absolute; top: -4px; right: -4px; width: 16px; height: 16px; background: var(--biz-accent); border-radius: 50%; font-size: 9px; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px; margin-bottom: 16px; }
+.kpi-card {
+  background: var(--biz-card);
+  border: 1px solid var(--biz-border);
+  border-radius: 16px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before { content: ''; position: absolute; top: -20px; right: -20px; width: 80px; height: 80px; border-radius: 50%; opacity: 0.08; }
+.kpi-card.accent-purple::before { background: var(--biz-accent); }
+.kpi-card.accent-teal::before { background: var(--biz-accent-2); }
+.kpi-card.accent-orange::before { background: var(--biz-orange); }
+.kpi-card.accent-pink::before { background: #FF6B9D; }
+.kpi-icon { font-size: 20px; margin-bottom: 8px; }
+.kpi-val { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--biz-text); line-height: 1; }
+.kpi-lbl { font-size: 11px; color: var(--biz-text-2); margin-top: 4px; }
+.kpi-change { font-size: 11px; font-weight: 600; margin-top: 6px; }
+.kpi-change.up { color: var(--biz-accent-2); }
+.kpi-change.down { color: #FF6B6B; }
+
+.biz-section-title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--biz-text); margin-bottom: 10px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; }
+.biz-section-title .biz-see-all { font-size: 12px; color: var(--biz-accent); font-weight: 600; cursor: pointer; }
+
+.order-live-item { display: flex; gap: 10px; align-items: center; background: var(--biz-card); border: 1px solid var(--biz-border); border-radius: 12px; padding: 12px 14px; margin: 0 16px 8px; }
+.order-live-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(108,99,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.order-live-info { flex: 1; }
+.order-live-info h4 { font-size: 13px; font-weight: 700; color: var(--biz-text); }
+.order-live-info p { font-size: 11px; color: var(--biz-text-2); margin-top: 1px; }
+.order-live-status { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 50px; }
+.order-live-status.new { background: rgba(108,99,255,0.2); color: var(--biz-accent); }
+.order-live-status.ready { background: rgba(0,212,170,0.2); color: var(--biz-accent-2); }
+.order-live-status.done { background: rgba(255,255,255,0.08); color: var(--biz-text-2); }
+
+.deal-active-item { display: flex; gap: 10px; align-items: center; background: var(--biz-card); border: 1px solid var(--biz-border); border-radius: 12px; padding: 12px 14px; margin: 0 16px 8px; }
+.deal-active-img { width: 44px; height: 44px; border-radius: 10px; background: rgba(255,138,0,0.15); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; overflow: hidden; }
+.deal-active-img img { width: 100%; height: 100%; object-fit: cover; }
+.deal-active-info { flex: 1; }
+.deal-active-info h4 { font-size: 13px; font-weight: 700; color: var(--biz-text); }
+.deal-active-info p { font-size: 11px; color: var(--biz-text-2); margin-top: 1px; }
+.deal-active-pill { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 50px; }
+.deal-active-pill.live { background: rgba(0,212,170,0.2); color: var(--biz-accent-2); }
+.deal-active-pill.ending { background: rgba(255,138,0,0.2); color: var(--biz-orange); }
+
+/* Business Nav */
+.biz-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--biz-surface);
+  border-top: 1px solid var(--biz-border);
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 0 8px 8px;
+  z-index: 50;
+}
+.biz-nav .nav-item i { color: var(--biz-text-2); }
+.biz-nav .nav-item span { color: var(--biz-text-2); }
+.biz-nav .nav-item.active i { color: var(--biz-accent); }
+.biz-nav .nav-item.active span { color: var(--biz-accent); }
+.biz-nav .nav-center { background: linear-gradient(135deg, var(--biz-accent), #9C67F5); }
+
+/* Business Analytics */
+.analytics-card { background: var(--biz-card); border: 1px solid var(--biz-border); border-radius: 16px; padding: 16px; margin: 0 16px 12px; }
+.analytics-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--biz-text); margin-bottom: 14px; }
+.biz-bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+.biz-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.biz-bar { width: 100%; border-radius: 4px 4px 0 0; transition: height 0.8s cubic-bezier(.25,.46,.45,.94); }
+.biz-bar.purple { background: linear-gradient(180deg, var(--biz-accent), rgba(108,99,255,0.4)); }
+.biz-bar.teal { background: linear-gradient(180deg, var(--biz-accent-2), rgba(0,212,170,0.4)); }
+.biz-bar-label { font-size: 9px; color: var(--biz-text-2); }
+
+.top-item-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.top-item-rank { width: 20px; font-size: 11px; font-weight: 700; color: var(--biz-text-2); }
+.top-item-info { flex: 1; }
+.top-item-info .name { font-size: 12px; font-weight: 600; color: var(--biz-text); }
+.top-item-bar-wrap { height: 4px; background: var(--biz-border); border-radius: 2px; margin-top: 3px; }
+.top-item-bar { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--biz-accent), var(--biz-accent-2)); }
+.top-item-val { font-size: 11px; font-weight: 700; color: var(--biz-accent); }
+
+.metric-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--biz-card); border: 1px solid var(--biz-border); border-radius: 50px; padding: 6px 12px; margin: 0 16px 8px; }
+.metric-pill .label { font-size: 11px; color: var(--biz-text-2); }
+.metric-pill .val { font-size: 13px; font-weight: 700; color: var(--biz-text); }
+.metric-pills-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 16px; margin-bottom: 12px; }
+
+/* Business Add Food */
+.biz-form-section { background: var(--biz-card); border: 1px solid var(--biz-border); border-radius: 16px; padding: 16px; margin: 0 16px 12px; }
+.biz-form-section h4 { font-size: 13px; font-weight: 700; color: var(--biz-text); margin-bottom: 12px; }
+.biz-input { width: 100%; padding: 12px 14px; background: var(--biz-surface); border: 1px solid var(--biz-border); border-radius: 10px; font-family: inherit; font-size: 13px; color: var(--biz-text); outline: none; transition: border 0.2s; margin-bottom: 10px; }
+.biz-input:focus { border-color: var(--biz-accent); }
+.biz-input::placeholder { color: var(--biz-text-2); }
+.biz-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.biz-upload-zone { border: 2px dashed var(--biz-border); border-radius: 12px; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: all 0.2s; background: var(--biz-surface); margin-bottom: 12px; }
+.biz-upload-zone:hover { border-color: var(--biz-accent); background: rgba(108,99,255,0.05); }
+.biz-upload-zone i { font-size: 24px; color: var(--biz-text-2); }
+.biz-upload-zone span { font-size: 12px; color: var(--biz-text-2); }
+.biz-cat-pill { flex-shrink: 0; padding: 6px 14px; border-radius: 50px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.2s; background: var(--biz-surface); color: var(--biz-text-2); border: 1px solid var(--biz-border); white-space: nowrap; }
+.biz-cat-pill.active { background: rgba(108,99,255,0.2); color: var(--biz-accent); border-color: var(--biz-accent); }
+
+/* Business Coupons */
+.coupon-biz-card { background: var(--biz-card); border: 1px solid var(--biz-border); border-radius: 14px; padding: 14px; margin: 0 16px 10px; display: flex; gap: 12px; align-items: center; }
+.coupon-biz-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(108,99,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.coupon-biz-info { flex: 1; }
+.coupon-biz-info h4 { font-size: 13px; font-weight: 700; color: var(--biz-text); }
+.coupon-biz-info p { font-size: 11px; color: var(--biz-text-2); margin-top: 1px; }
+.coupon-biz-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: rgba(0,212,170,0.2); color: var(--biz-accent-2); }
+
+/* Business Orders */
+.biz-order-full { background: var(--biz-card); border: 1px solid var(--biz-border); border-radius: 14px; padding: 14px; margin: 0 16px 10px; }
+.biz-order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.biz-order-top h4 { font-size: 13px; font-weight: 700; color: var(--biz-text); }
+.biz-order-items { font-size: 12px; color: var(--biz-text-2); margin-bottom: 8px; }
+.biz-order-footer { display: flex; justify-content: space-between; align-items: center; }
+.biz-order-footer .price { font-size: 14px; font-weight: 800; color: var(--biz-accent-2); }
+.biz-order-actions { display: flex; gap: 6px; }
+.biz-action-btn { padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; border: none; }
+.biz-action-btn.accept { background: rgba(0,212,170,0.2); color: var(--biz-accent-2); }
+.biz-action-btn.reject { background: rgba(255,107,107,0.2); color: #FF6B6B; }
+.biz-action-btn.done { background: rgba(255,255,255,0.08); color: var(--biz-text-2); }
+
+/* Business Restaurant Profile */
+.biz-profile-header { background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(0,212,170,0.1)); border-radius: 16px; padding: 20px; margin: 0 16px 16px; border: 1px solid var(--biz-border); }
+.biz-avatar { width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, var(--biz-accent), #9C67F5); display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 12px; }
+.biz-rest-name { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--biz-text); }
+.biz-rest-sub { font-size: 12px; color: var(--biz-text-2); margin-top: 2px; }
+.biz-profile-stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; }
+.biz-profile-stat { background: var(--biz-card); border-radius: 10px; padding: 10px; text-align: center; border: 1px solid var(--biz-border); }
+.biz-profile-stat .val { font-size: 16px; font-weight: 800; color: var(--biz-accent); }
+.biz-profile-stat .lbl { font-size: 10px; color: var(--biz-text-2); }
+.biz-menu-item { background: var(--biz-card); border: 1px solid var(--biz-border); border-radius: 12px; padding: 13px 14px; margin: 0 16px 8px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.biz-menu-item .ic { width: 34px; height: 34px; border-radius: 9px; background: rgba(108,99,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.biz-menu-item span { font-size: 13px; font-weight: 600; color: var(--biz-text); flex: 1; }
+.biz-menu-item .arrow { color: var(--biz-text-2); font-size: 12px; }
+
+/* Waste Tracker */
+.waste-card { background: linear-gradient(135deg, rgba(0,212,170,0.15), rgba(0,212,170,0.05)); border: 1px solid rgba(0,212,170,0.3); border-radius: 16px; padding: 16px; margin: 0 16px 12px; }
+.waste-big { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--biz-accent-2); }
+.waste-lbl { font-size: 12px; color: var(--biz-text-2); margin-bottom: 12px; }
+.waste-items { display: flex; flex-direction: column; gap: 8px; }
+.waste-item { display: flex; justify-content: space-between; align-items: center; }
+.waste-item .name { font-size: 12px; color: var(--biz-text-2); }
+.waste-item .bar-wrap { flex: 1; height: 4px; background: var(--biz-border); border-radius: 2px; margin: 0 10px; }
+.waste-item .bar-fill { height: 100%; border-radius: 2px; background: var(--biz-accent-2); }
+.waste-item .val { font-size: 12px; font-weight: 700; color: var(--biz-accent-2); }
+
+/* ── POPUP (constrained inside phone) ── */
+.popup-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 300;
+  border-radius: 54px;
+  overflow: hidden;
+}
+.popup-overlay.show { display: flex; }
+.popup-sheet {
+  background: white;
+  border-radius: 24px 24px 0 0;
+  padding: 8px 24px 40px;
+  width: 100%;
+  animation: slideUp 0.35s cubic-bezier(.25,.46,.45,.94);
+  max-height: 85%;
+  overflow-y: auto;
+}
+.popup-sheet.biz-popup { background: var(--biz-surface); }
+.sheet-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 12px auto 20px; }
+.sheet-handle.dark { background: var(--biz-border); }
+.success-icon { width: 72px; height: 72px; background: var(--green-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 16px; }
+.popup-sheet h3 { text-align: center; font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.popup-sheet p { text-align: center; font-size: 14px; color: var(--text-2); margin-bottom: 24px; }
+.popup-sheet.biz-popup h3 { color: var(--biz-text); }
+.popup-sheet.biz-popup p { color: var(--biz-text-2); }
+
+/* ── MISC ── */
+.dots { display: flex; gap: 6px; justify-content: center; margin-top: 20px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.dot.active { width: 24px; border-radius: 4px; background: var(--orange); }
+.section-pad { padding: 0 20px; }
+.mode-toggle { display: flex; background: #F1F5F9; border-radius: 12px; padding: 4px; margin: 0 20px 16px; }
+.mode-btn { flex: 1; padding: 8px; text-align: center; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-2); transition: all 0.2s; }
+.mode-btn.active { background: white; color: var(--text); box-shadow: var(--shadow); }
+.eco-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-pale); color: var(--green); padding: 6px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; }
+.page-header { display: flex; align-items: center; gap: 12px; padding: 8px 20px 16px; }
+.page-header-title { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 800; color: var(--text); }
+.biz-page-header { display: flex; align-items: center; gap: 12px; padding: 8px 16px 14px; }
+.biz-page-header-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: var(--biz-text); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     CUSTOMER APP
+═══════════════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="phone-label">Daily Tagam — Unified App</div>
+  <div class="phone-frame" id="customer-phone">
+    <div class="dynamic-island"></div>
+
+    <div class="status-bar" id="status-bar-cust">
+      <span class="time">9:41</span>
+      <div class="icons">
+        <i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-three-quarters"></i>
+      </div>
+    </div>
+
+    <div class="screen-container">
+
+      <!-- ══ SPLASH ══ -->
+      <div class="screen active scale-in" id="splash">
+        <div class="screen-body">
+          <div style="height:20px;"></div>
+          <div class="splash-logo">
+            <svg width="78" height="78" viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Leaf / food bowl icon -->
+              <ellipse cx="39" cy="52" rx="26" ry="14" fill="rgba(255,255,255,0.18)"/>
+              <path d="M39 52 C39 52 18 38 22 22 C26 8 54 8 56 22 C58 36 39 52 39 52Z" fill="rgba(255,255,255,0.9)"/>
+              <path d="M39 52 C39 52 28 42 30 30 C32 20 48 20 48 30 C48 40 39 52 39 52Z" fill="rgba(255,255,255,0.4)"/>
+              <!-- stem -->
+              <path d="M39 52 L39 62" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/>
+              <!-- small leaf on stem -->
+              <path d="M39 57 C39 57 44 53 47 56" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="splash-title">Daily <span>Tagam</span></div>
+          <div class="splash-tagline">Save Food, Save Planet 🌍</div>
+          <div class="splash-img"><img src="splash.jpg" alt="" onerror="this.parentNode.innerHTML='<div style=\'font-size:80px;display:flex;align-items:center;justify-content:center;height:100%;\'>🥗</div>'"></div>
+          <div class="splash-stats">
+            <div class="splash-stat"><div class="num">2.4K</div><div class="lbl">Meals Saved</div></div>
+            <div class="splash-stat"><div class="num">180+</div><div class="lbl">Restaurants</div></div>
+            <div class="splash-stat"><div class="num">70%</div><div class="lbl">Max Discount</div></div>
+          </div>
+          <button class="btn btn-primary" onclick="go('auth')">Get Started <i class="fas fa-arrow-right"></i></button>
+          <div class="dots" style="margin-top: 20px;">
+            <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ AUTH ══ -->
+      <div class="screen" id="auth">
+        <div class="screen-body">
+          <!-- Mini brand header on auth screen -->
+          <div style="display:flex;align-items:center;gap:10px;padding:16px 28px 0;">
+            <div style="width:36px;height:36px;background:linear-gradient(145deg,#FF9A1A,#FF6B00);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,138,0,0.35);">
+              <svg width="20" height="20" viewBox="0 0 78 78" fill="none"><path d="M39 52 C39 52 18 38 22 22 C26 8 54 8 56 22 C58 36 39 52 39 52Z" fill="white"/><path d="M39 52 L39 62" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M39 57 C39 57 44 53 47 56" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            </div>
+            <div style="font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:var(--text);">Daily <span style="color:var(--orange);">Tagam</span></div>
+          </div>
+          <div style="padding: 12px 28px 0; margin-bottom: 8px;">
+            <div style="font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--text);margin-bottom:4px;">Welcome Back 👋</div>
+            <div style="font-size:14px;color:var(--text-2);">Sign in to continue saving food</div>
+          </div>
+          <div style="padding: 0 28px;">
+            <div class="auth-tab-row" style="margin-top:20px;">
+              <div class="auth-tab active" onclick="switchTab('signin')">Sign In</div>
+              <div class="auth-tab" onclick="switchTab('signup')">Sign Up</div>
+            </div>
+            <div class="auth-form active" id="signin-form">
+              <div class="input-group"><i class="fas fa-envelope"></i><input type="email" placeholder="Email address" id="signin-email" oninput="clearAuthError('signin')"></div>
+              <div class="input-group"><i class="fas fa-lock"></i><input type="password" placeholder="Password" id="signin-password" oninput="clearAuthError('signin')"></div>
+              <div style="text-align:right;margin-top:-4px;"><span style="font-size:13px;color:var(--orange);font-weight:600;cursor:pointer;">Forgot password?</span></div>
+              <!-- Account type selector (required) -->
+              <div style="font-size:13px;font-weight:600;color:var(--text);margin-top:4px;">I am signing in as: <span style="color:#EF4444;font-size:11px;" id="signin-role-req">* required</span></div>
+              <div class="role-choice" id="signin-role-choice">
+                <div class="role-card" id="signin-role-customer" onclick="selectSigninRole('customer')"><div class="icon">🧑</div><div class="label">Customer</div><div class="sub">Buy discounts</div></div>
+                <div class="role-card" id="signin-role-business" onclick="selectSigninRole('business')"><div class="icon">🏪</div><div class="label">Business</div><div class="sub">Sell surplus</div></div>
+              </div>
+              <div class="auth-error-msg" id="signin-error">Please fill in all fields and select an account type.</div>
+              <button class="btn btn-primary" onclick="handleSignIn()">Sign In <i class="fas fa-arrow-right"></i></button>
+              <div class="divider">or continue with</div>
+              <div class="social-btn" onclick="handleGoogleSignIn()">
+                <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                Continue with Google
+              </div>
+            </div>
+            <div class="auth-form" id="signup-form">
+              <div class="input-group"><i class="fas fa-user"></i><input type="text" placeholder="Full name" id="signup-name" oninput="clearAuthError('signup')"></div>
+              <div class="input-group"><i class="fas fa-envelope"></i><input type="email" placeholder="Email address" id="signup-email" oninput="clearAuthError('signup')"></div>
+              <div class="input-group"><i class="fas fa-lock"></i><input type="password" placeholder="Create password" id="signup-password" oninput="clearAuthError('signup')"></div>
+              <div style="font-size:13px;font-weight:600;color:var(--text);margin-top:4px;">I am a: <span style="color:#EF4444;font-size:11px;" id="signup-role-req">* required</span></div>
+              <div class="role-choice" id="signup-role-choice">
+                <div class="role-card" id="role-customer" onclick="selectRole('customer')"><div class="icon">🧑</div><div class="label">Customer</div><div class="sub">Buy discounts</div></div>
+                <div class="role-card" id="role-business" onclick="selectRole('business')"><div class="icon">🏪</div><div class="label">Restaurant</div><div class="sub">Sell surplus</div></div>
+              </div>
+              <div class="auth-error-msg" id="signup-error">Please fill in all fields and select an account type.</div>
+              <button class="btn btn-primary" onclick="handleSignup()">Create Account <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PREFERENCES ══ -->
+      <div class="screen" id="prefs">
+        <div class="screen-body">
+          <div style="padding: 8px 24px 0;">
+            <div style="font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--text);margin-bottom:6px;">What do you love? 😍</div>
+            <div style="font-size:14px;color:var(--text-2);">Select your food preferences to get personalized deals</div>
+            <div class="pref-grid">
+              <div class="pref-card selected" onclick="togglePref(this)"><div class="emoji"><img src="pizza.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='🍕'"></div><div class="name">Fast Food</div></div>
+              <div class="pref-card selected" onclick="togglePref(this)"><div class="emoji"><img src="bakery.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='🥐'"></div><div class="name">Bakery</div></div>
+              <div class="pref-card" onclick="togglePref(this)"><div class="emoji"><img src="asian.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='🍜'"></div><div class="name">Asian Food</div></div>
+              <div class="pref-card" onclick="togglePref(this)"><div class="emoji"><img src="cake.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='🍰'"></div><div class="name">Desserts</div></div>
+              <div class="pref-card" onclick="togglePref(this)"><div class="emoji"><img src="salad.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='🥗'"></div><div class="name">Healthy Food</div></div>
+              <div class="pref-card" onclick="togglePref(this)"><div class="emoji"><img src="drinks.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='🧃'"></div><div class="name">Drinks</div></div>
+              <div class="pref-card" onclick="togglePref(this)"><div class="emoji"><img src="sushi.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='🍣'"></div><div class="name">Sushi</div></div>
+              <div class="pref-card" onclick="togglePref(this)"><div class="emoji"><img src="burger.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='🍔'"></div><div class="name">Burgers</div></div>
+            </div>
+            <button class="btn btn-primary" onclick="go('home')">Continue <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ HOME ══ -->
+      <div class="screen" id="home">
+        <div class="screen-body">
+          <div class="home-header">
+            <div class="home-greeting">
+              <div class="greeting-text">
+                <div class="hi">Good morning!</div>
+                <div class="name">Aizat Bekova 👋</div>
+              </div>
+              <div class="header-icons">
+                <div class="icon-btn" onclick="go('notifications')"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+                <div class="icon-btn" onclick="go('cart')"><i class="fas fa-shopping-bag"></i><span class="badge">2</span></div>
+              </div>
+            </div>
+            <div class="search-bar" onclick="go('explore')">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="Search food or restaurant..." readonly style="cursor:pointer;">
+              <i class="fas fa-sliders-h" style="color:var(--orange);"></i>
+            </div>
+          </div>
+
+          <div class="impact-banner" onclick="go('eco-impact')">
+            <div class="left">
+              <div class="label">🌱 Saved from waste today</div>
+              <div class="num">142 meals</div>
+              <div class="sub">in your city • Tap to see your impact</div>
+            </div>
+            <div class="right"><img src="earth.jpg" style="width:60px;height:60px;object-fit:cover;border-radius:50%;opacity:0.85;" onerror="this.outerHTML='🌍'"></div>
+          </div>
+
+          <div class="section-header section-pad">
+            <h3>Categories</h3>
+          </div>
+          <div class="h-scroll" style="padding-bottom: 4px;">
+            <div class="cat-pill active" onclick="filterCat(this,'all')">All</div>
+            <div class="cat-pill" onclick="filterCat(this,'pizza')">🍕 Pizza</div>
+            <div class="cat-pill" onclick="filterCat(this,'bakery')">🥐 Bakery</div>
+            <div class="cat-pill" onclick="filterCat(this,'asian')">🍜 Asian</div>
+            <div class="cat-pill" onclick="filterCat(this,'dessert')">🍰 Dessert</div>
+            <div class="cat-pill" onclick="filterCat(this,'healthy')">🥗 Healthy</div>
+            <div class="cat-pill" onclick="filterCat(this,'sushi')">🍣 Sushi</div>
+          </div>
+
+          <div class="section-header section-pad">
+            <h3>⚡ Best Deals</h3>
+            <span class="see-all" onclick="go('all-deals')">See all</span>
+          </div>
+          <div class="h-scroll" style="padding-bottom: 8px;">
+            <div class="food-card" onclick="openDetail('pizza')">
+              <div class="food-card-img"><img src="pizza.jpg" alt="" onerror="this.outerHTML='🍕'"><span class="food-card-badge">70% OFF</span></div>
+              <div class="food-card-body">
+                <h4>Pizza Combo</h4><div class="rest">🏪 Napoli Pizza</div>
+                <div class="food-card-footer"><div class="price-row"><div class="old">₸3,500</div><div class="new">₸1,050</div></div><div class="timer"><i class="fas fa-clock"></i>2h left</div></div>
+              </div>
+            </div>
+            <div class="food-card" onclick="openDetail('sushiset')">
+              <div class="food-card-img"><img src="sushiset.jpg" alt="" onerror="this.outerHTML='🍱'"><span class="food-card-badge green">Bonus</span></div>
+              <div class="food-card-body">
+                <h4>Sushi Set</h4><div class="rest">🏪 Tokyo Roll</div>
+                <div class="food-card-footer"><div class="price-row"><div class="old">₸5,200</div><div class="new">₸2,600</div></div><div class="timer"><i class="fas fa-clock"></i>4h left</div></div>
+              </div>
+            </div>
+            <div class="food-card" onclick="openDetail('bakery')">
+              <div class="food-card-img"><img src="bakery.jpg" alt="" onerror="this.outerHTML='🥐'"><span class="food-card-badge">60% OFF</span></div>
+              <div class="food-card-body">
+                <h4>Bakery Pack</h4><div class="rest">🏪 Golden Crust</div>
+                <div class="food-card-footer"><div class="price-row"><div class="old">₸1,800</div><div class="new">₸720</div></div><div class="timer"><i class="fas fa-clock"></i>9 PM</div></div>
+              </div>
+            </div>
+            <div class="food-card" onclick="openDetail('burger')">
+              <div class="food-card-img"><img src="burger.jpg" alt="" onerror="this.outerHTML='🍔'"><span class="food-card-badge">50% OFF</span></div>
+              <div class="food-card-body">
+                <h4>Burger Meal</h4><div class="rest">🏪 Burger Hub</div>
+                <div class="food-card-footer"><div class="price-row"><div class="old">₸2,400</div><div class="new">₸1,200</div></div><div class="timer"><i class="fas fa-clock"></i>3h left</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header section-pad">
+            <h3>🏪 Nearby</h3>
+            <span class="see-all" onclick="go('all-restaurants')">See all</span>
+          </div>
+          <div class="rest-card" onclick="openDetail('pizza')">
+            <div class="rest-avatar"><img src="pizza.jpg" alt="" onerror="this.outerHTML='🍕'"></div>
+            <div class="rest-info"><h4>Napoli Pizza</h4><div class="meta"><i class="fas fa-star" style="color:#FFB347;font-size:10px;"></i> 4.8 <span class="dot"></span> 0.3 km <span class="dot"></span> Pizza</div></div>
+            <div class="rest-deals"><div class="count">5</div><div class="lbl">deals</div></div>
+          </div>
+          <div class="rest-card" onclick="openDetail('sushiset')">
+            <div class="rest-avatar"><img src="sushiset.jpg" alt="" onerror="this.outerHTML='🍱'"></div>
+            <div class="rest-info"><h4>Tokyo Roll</h4><div class="meta"><i class="fas fa-star" style="color:#FFB347;font-size:10px;"></i> 4.6 <span class="dot"></span> 0.7 km <span class="dot"></span> Asian</div></div>
+            <div class="rest-deals"><div class="count">3</div><div class="lbl">deals</div></div>
+          </div>
+          <div class="rest-card" onclick="openDetail('bakery')">
+            <div class="rest-avatar"><img src="bakery.jpg" alt="" onerror="this.outerHTML='🥐'"></div>
+            <div class="rest-info"><h4>Golden Crust</h4><div class="meta"><i class="fas fa-star" style="color:#FFB347;font-size:10px;"></i> 4.9 <span class="dot"></span> 1.1 km <span class="dot"></span> Bakery</div></div>
+            <div class="rest-deals"><div class="count">8</div><div class="lbl">deals</div></div>
+          </div>
+          <div style="height: 16px;"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active" onclick="navTo('home',this)"><i class="fas fa-home"></i><span>Home</span></div>
+          <div class="nav-item" onclick="navTo('explore',this)"><i class="fas fa-compass"></i><span>Explore</span></div>
+          <div class="nav-center" onclick="go('cart')"><i class="fas fa-shopping-bag"></i></div>
+          <div class="nav-item" onclick="navTo('rewards',this)"><i class="fas fa-gift"></i><span>Rewards</span></div>
+          <div class="nav-item" onclick="navTo('profile',this)"><i class="fas fa-user"></i><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- ══ EXPLORE ══ -->
+      <div class="screen" id="explore">
+        <div class="screen-body">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('home')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">Explore Deals</div>
+          </div>
+          <div style="padding:0 20px 12px;">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search food, restaurant..."></div>
+          </div>
+          <div class="explore-filter-row" style="padding:0 20px;">
+            <div class="filter-pill active">All</div>
+            <div class="filter-pill">🍕 Pizza</div>
+            <div class="filter-pill">🍣 Sushi</div>
+            <div class="filter-pill">🥐 Bakery</div>
+            <div class="filter-pill">🍔 Burger</div>
+            <div class="filter-pill">🥗 Healthy</div>
+            <div class="filter-pill">🍰 Dessert</div>
+          </div>
+          <div class="explore-grid">
+            <div class="explore-card" onclick="openDetail('pizza')"><div class="explore-card-img"><img src="pizza.jpg" alt="" onerror="this.outerHTML='🍕'"><span class="food-card-badge" style="font-size:9px;padding:3px 7px;">70% OFF</span></div><div class="explore-card-body"><h4>Pizza Combo</h4><div class="rest">Napoli Pizza</div><div class="price-new">₸1,050</div></div></div>
+            <div class="explore-card" onclick="openDetail('sushiset')"><div class="explore-card-img"><img src="sushiset.jpg" alt="" onerror="this.outerHTML='🍱'"><span class="food-card-badge green" style="font-size:9px;padding:3px 7px;">50% OFF</span></div><div class="explore-card-body"><h4>Sushi Set</h4><div class="rest">Tokyo Roll</div><div class="price-new">₸2,600</div></div></div>
+            <div class="explore-card" onclick="openDetail('bakery')"><div class="explore-card-img"><img src="bakery.jpg" alt="" onerror="this.outerHTML='🥐'"><span class="food-card-badge" style="font-size:9px;padding:3px 7px;">60% OFF</span></div><div class="explore-card-body"><h4>Bakery Pack</h4><div class="rest">Golden Crust</div><div class="price-new">₸720</div></div></div>
+            <div class="explore-card" onclick="openDetail('burger')"><div class="explore-card-img"><img src="burger.jpg" alt="" onerror="this.outerHTML='🍔'"><span class="food-card-badge" style="font-size:9px;padding:3px 7px;">50% OFF</span></div><div class="explore-card-body"><h4>Burger Meal</h4><div class="rest">Burger Hub</div><div class="price-new">₸1,200</div></div></div>
+            <div class="explore-card" onclick="openDetail('salad')"><div class="explore-card-img"><img src="salad.jpg" alt="" onerror="this.outerHTML='🥗'"><span class="food-card-badge green" style="font-size:9px;padding:3px 7px;">55% OFF</span></div><div class="explore-card-body"><h4>Caesar Salad</h4><div class="rest">Green Bowl</div><div class="price-new">₸900</div></div></div>
+            <div class="explore-card" onclick="openDetail('cake')"><div class="explore-card-img"><img src="cake.jpg" alt="" onerror="this.outerHTML='🍰'"><span class="food-card-badge" style="font-size:9px;padding:3px 7px;">40% OFF</span></div><div class="explore-card-body"><h4>Cake Slice Set</h4><div class="rest">Sweet Corner</div><div class="price-new">₸600</div></div></div>
+            <div class="explore-card" onclick="openDetail('asian')"><div class="explore-card-img"><img src="asian.jpg" alt="" onerror="this.outerHTML='🍜'"><span class="food-card-badge green" style="font-size:9px;padding:3px 7px;">45% OFF</span></div><div class="explore-card-body"><h4>Ramen Bowl</h4><div class="rest">Tokyo Roll</div><div class="price-new">₸1,100</div></div></div>
+            <div class="explore-card" onclick="openDetail('drinks')"><div class="explore-card-img"><img src="drinks.jpg" alt="" onerror="this.outerHTML='🧃'"><span class="food-card-badge" style="font-size:9px;padding:3px 7px;">30% OFF</span></div><div class="explore-card-body"><h4>Juice Bundle</h4><div class="rest">Fresh Bar</div><div class="price-new">₸490</div></div></div>
+          </div>
+          <div style="height:20px;"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item" onclick="navTo('home',this)"><i class="fas fa-home"></i><span>Home</span></div>
+          <div class="nav-item active" onclick="navTo('explore',this)"><i class="fas fa-compass"></i><span>Explore</span></div>
+          <div class="nav-center" onclick="go('cart')"><i class="fas fa-shopping-bag"></i></div>
+          <div class="nav-item" onclick="navTo('rewards',this)"><i class="fas fa-gift"></i><span>Rewards</span></div>
+          <div class="nav-item" onclick="navTo('profile',this)"><i class="fas fa-user"></i><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- ══ NOTIFICATIONS ══ -->
+      <div class="screen" id="notifications">
+        <div class="screen-body">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('home')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">Notifications</div>
+          </div>
+          <div style="padding:0 20px var(--nav-h);">
+            <div style="font-size:12px;font-weight:600;color:var(--text-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em;">Today</div>
+            <div class="notif-item">
+              <div class="notif-icon orange">⚡</div>
+              <div class="notif-info" style="flex:1;"><h4>Flash Deal! 70% off Pizza</h4><p>Napoli Pizza has a limited combo deal — only 5 left!</p><div class="time">2 min ago</div></div>
+              <div class="notif-dot"></div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon green">🌱</div>
+              <div class="notif-info" style="flex:1;"><h4>You saved 0.4 kg today!</h4><p>Your bakery purchase helped save food waste. Keep it up!</p><div class="time">1h ago</div></div>
+              <div class="notif-dot"></div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon orange">🎟️</div>
+              <div class="notif-info" style="flex:1;"><h4>Coupon SAVE10 applied</h4><p>Your 10% coupon was used on your last order.</p><div class="time">3h ago</div></div>
+              <div class="notif-dot"></div>
+            </div>
+            <div style="font-size:12px;font-weight:600;color:var(--text-3);margin:16px 0 10px;text-transform:uppercase;letter-spacing:0.08em;">Earlier</div>
+            <div class="notif-item">
+              <div class="notif-icon blue">📦</div>
+              <div class="notif-info" style="flex:1;"><h4>Order Ready for Pickup</h4><p>Your Bakery Morning Pack from Golden Crust is ready — pick up by 9 PM.</p><div class="time">Yesterday, 7:30 PM</div></div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon green">⭐</div>
+              <div class="notif-info" style="flex:1;"><h4>+120 Bonus Points Earned</h4><p>You earned points on your Pizza Combo order!</p><div class="time">Yesterday, 6:15 PM</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ALL DEALS ══ -->
+      <div class="screen" id="all-deals">
+        <div class="screen-body">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('home')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">All Deals ⚡</div>
+          </div>
+          <div style="padding:0 20px var(--nav-h);">
+            <div class="deal-list-item" onclick="openDetail('pizza')">
+              <div class="deal-list-img"><img src="pizza.jpg" alt="" onerror="this.outerHTML='🍕'"></div>
+              <div class="deal-list-info"><h4>Pizza Combo Box</h4><div class="rest">🏪 Napoli Pizza • 0.3 km</div><div class="price-row"><div class="new">₸1,050</div><div class="old" style="font-size:11px;margin-left:4px;">₸3,500</div><span class="deal-list-badge">70% OFF</span></div></div>
+            </div>
+            <div class="deal-list-item" onclick="openDetail('sushiset')">
+              <div class="deal-list-img"><img src="sushiset.jpg" alt="" onerror="this.outerHTML='🍱'"></div>
+              <div class="deal-list-info"><h4>Sushi Set Box</h4><div class="rest">🏪 Tokyo Roll • 0.7 km</div><div class="price-row"><div class="new">₸2,600</div><div class="old" style="font-size:11px;margin-left:4px;">₸5,200</div><span class="deal-list-badge">50% OFF</span></div></div>
+            </div>
+            <div class="deal-list-item" onclick="openDetail('bakery')">
+              <div class="deal-list-img"><img src="bakery.jpg" alt="" onerror="this.outerHTML='🥐'"></div>
+              <div class="deal-list-info"><h4>Bakery Morning Pack</h4><div class="rest">🏪 Golden Crust • 1.1 km</div><div class="price-row"><div class="new">₸720</div><div class="old" style="font-size:11px;margin-left:4px;">₸1,800</div><span class="deal-list-badge">60% OFF</span></div></div>
+            </div>
+            <div class="deal-list-item" onclick="openDetail('burger')">
+              <div class="deal-list-img"><img src="burger.jpg" alt="" onerror="this.outerHTML='🍔'"></div>
+              <div class="deal-list-info"><h4>Double Burger Meal</h4><div class="rest">🏪 Burger Hub • 0.5 km</div><div class="price-row"><div class="new">₸1,200</div><div class="old" style="font-size:11px;margin-left:4px;">₸2,400</div><span class="deal-list-badge">50% OFF</span></div></div>
+            </div>
+            <div class="deal-list-item" onclick="openDetail('salad')">
+              <div class="deal-list-img"><img src="salad.jpg" alt="" onerror="this.outerHTML='🥗'"></div>
+              <div class="deal-list-info"><h4>Caesar Salad Pack</h4><div class="rest">🏪 Green Bowl • 1.4 km</div><div class="price-row"><div class="new">₸900</div><div class="old" style="font-size:11px;margin-left:4px;">₸2,000</div><span class="deal-list-badge">55% OFF</span></div></div>
+            </div>
+            <div class="deal-list-item" onclick="openDetail('asian')">
+              <div class="deal-list-img"><img src="asian.jpg" alt="" onerror="this.outerHTML='🍜'"></div>
+              <div class="deal-list-info"><h4>Ramen & Gyoza Set</h4><div class="rest">🏪 Tokyo Roll • 0.7 km</div><div class="price-row"><div class="new">₸1,100</div><div class="old" style="font-size:11px;margin-left:4px;">₸2,000</div><span class="deal-list-badge">45% OFF</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ALL RESTAURANTS ══ -->
+      <div class="screen" id="all-restaurants">
+        <div class="screen-body">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('home')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">Nearby Restaurants 🏪</div>
+          </div>
+          <div style="padding:0 20px var(--nav-h);">
+            <div class="rest-card" onclick="openDetail('pizza')">
+              <div class="rest-avatar"><img src="pizza.jpg" alt="" onerror="this.outerHTML='🍕'"></div>
+              <div class="rest-info"><h4>Napoli Pizza</h4><div class="meta"><i class="fas fa-star" style="color:#FFB347;font-size:10px;"></i> 4.8 <span class="dot"></span> 0.3 km <span class="dot"></span> Pizza</div></div>
+              <div class="rest-deals"><div class="count">5</div><div class="lbl">deals</div></div>
+            </div>
+            <div class="rest-card" onclick="openDetail('sushiset')" style="margin-top:10px;">
+              <div class="rest-avatar"><img src="sushiset.jpg" alt="" onerror="this.outerHTML='🍱'"></div>
+              <div class="rest-info"><h4>Tokyo Roll</h4><div class="meta"><i class="fas fa-star" style="color:#FFB347;font-size:10px;"></i> 4.6 <span class="dot"></span> 0.7 km <span class="dot"></span> Asian</div></div>
+              <div class="rest-deals"><div class="count">3</div><div class="lbl">deals</div></div>
+            </div>
+            <div class="rest-card" onclick="openDetail('bakery')" style="margin-top:10px;">
+              <div class="rest-avatar"><img src="bakery.jpg" alt="" onerror="this.outerHTML='🥐'"></div>
+              <div class="rest-info"><h4>Golden Crust</h4><div class="meta"><i class="fas fa-star" style="color:#FFB347;font-size:10px;"></i> 4.9 <span class="dot"></span> 1.1 km <span class="dot"></span> Bakery</div></div>
+              <div class="rest-deals"><div class="count">8</div><div class="lbl">deals</div></div>
+            </div>
+            <div class="rest-card" onclick="openDetail('burger')" style="margin-top:10px;">
+              <div class="rest-avatar"><img src="burger.jpg" alt="" onerror="this.outerHTML='🍔'"></div>
+              <div class="rest-info"><h4>Burger Hub</h4><div class="meta"><i class="fas fa-star" style="color:#FFB347;font-size:10px;"></i> 4.5 <span class="dot"></span> 0.5 km <span class="dot"></span> Fast Food</div></div>
+              <div class="rest-deals"><div class="count">4</div><div class="lbl">deals</div></div>
+            </div>
+            <div class="rest-card" onclick="openDetail('salad')" style="margin-top:10px;">
+              <div class="rest-avatar"><img src="salad.jpg" alt="" onerror="this.outerHTML='🥗'"></div>
+              <div class="rest-info"><h4>Green Bowl</h4><div class="meta"><i class="fas fa-star" style="color:#FFB347;font-size:10px;"></i> 4.7 <span class="dot"></span> 1.4 km <span class="dot"></span> Healthy</div></div>
+              <div class="rest-deals"><div class="count">6</div><div class="lbl">deals</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ DETAIL ══ -->
+      <div class="screen" id="detail">
+        <div class="screen-body">
+          <div class="detail-hero" id="detail-hero">
+            <img id="detail-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+            <span id="detail-emoji" style="font-size:100px;position:absolute;">🍕</span>
+            <div class="hero-overlay"></div>
+            <div class="back-btn" onclick="goBack('home')"><i class="fas fa-chevron-left"></i></div>
+          </div>
+          <div class="detail-body">
+            <div class="detail-title-row">
+              <h2 id="detail-title">Pizza Combo Box</h2>
+              <div class="heart-btn" onclick="this.style.background='#FFE0E0';this.style.color='#EF4444';"><i class="fas fa-heart"></i></div>
+            </div>
+            <div class="detail-rest" id="detail-rest"><i class="fas fa-store" style="color:var(--orange);"></i> Napoli Pizza &nbsp;•&nbsp; <i class="fas fa-map-marker-alt" style="color:var(--orange);"></i> 0.3 km</div>
+            <div class="tags-row">
+              <span class="tag tag-orange" id="detail-tag-discount"><i class="fas fa-fire"></i> 70% OFF</span>
+              <span class="tag tag-green"><i class="fas fa-leaf"></i> Save from waste</span>
+              <span class="tag tag-orange" id="detail-tag-stock">⚡ 5 left</span>
+            </div>
+            <div class="info-grid">
+              <div class="info-card"><div class="ic">📦</div><div class="val">Pickup only</div><div class="lbl">Order type</div></div>
+              <div class="info-card"><div class="ic">⏰</div><div class="val" id="detail-time">6–9 PM</div><div class="lbl">Pickup time</div></div>
+              <div class="info-card"><div class="ic">🌟</div><div class="val" id="detail-pts">+120 pts</div><div class="lbl">Bonus points</div></div>
+              <div class="info-card"><div class="ic" id="detail-type-ic">🍕</div><div class="val" id="detail-type-val">2 items</div><div class="lbl">In this combo</div></div>
+            </div>
+
+            <!-- QUANTITY CONTROL -->
+            <div class="qty-detail">
+              <button class="qty-btn" onclick="changeDetailQty(-1)">−</button>
+              <span class="qty-num" id="detail-qty">1</span>
+              <button class="qty-btn" onclick="changeDetailQty(1)">+</button>
+              <span style="font-size:13px;color:var(--text-2);flex:1;text-align:center;">quantity</span>
+              <span class="qty-total" id="detail-total-price">₸1,050</span>
+            </div>
+
+            <div class="coupon-card">
+              <div class="coupon-icon">🎟️</div>
+              <div class="coupon-text"><h4>Special Coupon</h4><p>Extra 10% off on next order</p></div>
+              <div class="coupon-code">SAVE10</div>
+            </div>
+            <div style="background:var(--bg);border-radius:var(--radius-sm);padding:14px;margin-bottom:20px;">
+              <h4 style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">About this deal</h4>
+              <p id="detail-desc" style="font-size:13px;color:var(--text-2);line-height:1.6;">End-of-day pizza combo — fresh ingredients, made today. Help us reduce waste and enjoy a delicious meal at an amazing price.</p>
+            </div>
+            <div class="eco-badge"><i class="fas fa-leaf"></i> You'll save 0.8 kg of food waste</div>
+          </div>
+          <div class="bottom-bar">
+            <div class="price-display">
+              <div class="old" id="detail-old-price">₸3,500</div>
+              <div class="new" id="detail-new-price">₸1,050</div>
+            </div>
+            <button class="btn btn-primary" style="flex:1;" onclick="addToCartAndGo()"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CART ══ -->
+      <div class="screen" id="cart">
+        <div class="screen-body">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('home')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">My Cart 🛒</div>
+          </div>
+
+          <div class="cart-item" id="cart-item-1" data-base="1050">
+            <div class="cart-item-img"><img src="pizza.jpg" alt="" onerror="this.outerHTML='🍕'"></div>
+            <div class="cart-item-info">
+              <h4>Pizza Combo Box</h4><div class="rest">Napoli Pizza</div>
+              <div class="qty-ctrl">
+                <button class="qty-btn" onclick="changeQty('cart-item-1', -1)">−</button>
+                <span class="qty-num">1</span>
+                <button class="qty-btn" onclick="changeQty('cart-item-1', 1)">+</button>
+              </div>
+            </div>
+            <div class="item-price">₸1,050</div>
+          </div>
+
+          <div class="cart-item" id="cart-item-2" data-base="720">
+            <div class="cart-item-img"><img src="bakery.jpg" alt="" onerror="this.outerHTML='🥐'"></div>
+            <div class="cart-item-info">
+              <h4>Bakery Morning Pack</h4><div class="rest">Golden Crust</div>
+              <div class="qty-ctrl">
+                <button class="qty-btn" onclick="changeQty('cart-item-2', -1)">−</button>
+                <span class="qty-num">2</span>
+                <button class="qty-btn" onclick="changeQty('cart-item-2', 1)">+</button>
+              </div>
+            </div>
+            <div class="item-price">₸1,440</div>
+          </div>
+
+          <div class="bonus-row">
+            <i class="fas fa-star" style="color:var(--green);font-size:18px;"></i>
+            <div><span>Use 200 bonus points</span><div style="font-size:11px;color:var(--text-2);">Save extra ₸200</div></div>
+            <div style="margin-left:auto;">
+              <div id="bonus-toggle" style="width:44px;height:24px;background:var(--green);border-radius:12px;cursor:pointer;position:relative;" onclick="toggleBonus()">
+                <div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;top:3px;right:3px;transition:right 0.2s;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-bottom:16px;">
+            <div class="input-group" style="flex:1;"><i class="fas fa-tag"></i><input type="text" placeholder="Enter coupon code" id="coupon-input" value="SAVE10"></div>
+            <button class="btn btn-green btn-sm" onclick="applyCoupon()" style="white-space:nowrap;">Apply</button>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-row"><span class="label">Subtotal</span><span class="val" id="cart-subtotal">₸2,490</span></div>
+            <div class="summary-row"><span class="label">Coupon (SAVE10)</span><span class="val green" id="cart-discount">−₸249</span></div>
+            <div class="summary-row"><span class="label">Bonus points</span><span class="val green" id="cart-bonus">−₸200</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row summary-total"><span class="label">Total</span><span class="val orange" id="cart-total">₸2,041</span></div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <button class="btn btn-primary" onclick="go('checkout')"><i class="fas fa-lock"></i> Checkout — <span id="checkout-btn-price">₸2,041</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CHECKOUT / PAYMENT ══ -->
+      <div class="screen" id="checkout">
+        <div class="screen-body">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('cart')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">Payment 💳</div>
+          </div>
+
+          <div class="checkout-section" style="margin:0 0 16px;">
+            <h3>Payment Method</h3>
+            <div class="payment-method-row">
+              <div class="payment-method active" onclick="selectPayment(this)">💳 Card</div>
+              <div class="payment-method" onclick="selectPayment(this)">📱 Apple Pay</div>
+              <div class="payment-method" onclick="selectPayment(this)">💵 Cash</div>
+            </div>
+
+            <!-- Animated card preview -->
+            <div class="card-visual" id="card-visual">
+              <div class="card-chip"></div>
+              <div class="card-number" id="preview-number">•••• •••• •••• ••••</div>
+              <div class="card-bottom">
+                <div>
+                  <div class="label">Card Holder</div>
+                  <div class="val" id="preview-name">YOUR NAME</div>
+                </div>
+                <div>
+                  <div class="label">Expires</div>
+                  <div class="val" id="preview-exp">MM/YY</div>
+                </div>
+                <div class="card-brand">VISA</div>
+              </div>
+            </div>
+
+            <input class="payment-input" id="input-cardnum" type="tel" placeholder="Card Number" maxlength="19"
+              oninput="formatCardNum(this)" onkeyup="updateCardPreview()">
+            <input class="payment-input" id="input-name" type="text" placeholder="Card Holder Name"
+              oninput="document.getElementById('preview-name').textContent=(this.value||'YOUR NAME').toUpperCase()">
+            <div class="payment-row">
+              <input class="payment-input" id="input-exp" type="tel" placeholder="MM/YY" maxlength="5"
+                oninput="formatExp(this)" onkeyup="document.getElementById('preview-exp').textContent=this.value||'MM/YY'">
+              <input class="payment-input" id="input-cvv" type="tel" placeholder="CVV" maxlength="3">
+            </div>
+          </div>
+
+          <div class="checkout-section" style="margin:0 0 16px;">
+            <h3>Order Summary</h3>
+            <div class="checkout-summary"><span class="lbl">Pizza Combo Box × 1</span><span class="val">₸1,050</span></div>
+            <div class="checkout-summary"><span class="lbl">Bakery Morning Pack × 2</span><span class="val">₸1,440</span></div>
+            <div class="checkout-summary" style="color:var(--green);"><span class="lbl">Coupon SAVE10</span><span class="val">−₸249</span></div>
+            <div class="checkout-summary" style="color:var(--green);"><span class="lbl">Bonus points</span><span class="val">−₸200</span></div>
+            <div class="checkout-total"><span>Total</span><span class="val">₸2,041</span></div>
+          </div>
+
+          <div style="padding: 0 0 24px;">
+            <button class="btn btn-primary" onclick="placeOrder()"><i class="fas fa-lock"></i> Place Order — ₸2,041</button>
+            <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text-3);"><i class="fas fa-shield-alt" style="color:var(--green);"></i> Secure payment encrypted with SSL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PROFILE ══ -->
+      <div class="screen" id="profile">
+        <div class="screen-body">
+          <div class="page-title" style="margin-bottom:16px;">My Profile</div>
+          <div class="profile-hero">
+            <div class="avatar">AB</div>
+            <div class="profile-name">Aizat Bekova</div>
+            <div class="profile-email">aizat@email.com</div>
+            <div class="impact-grid">
+              <div class="impact-item"><div class="num">14</div><div class="lbl">Meals Saved</div></div>
+              <div class="impact-item"><div class="num">5.6<span style="font-size:12px;">kg</span></div><div class="lbl">Waste Saved</div></div>
+              <div class="impact-item"><div class="num">₸12K</div><div class="lbl">Saved</div></div>
+            </div>
+          </div>
+          <div class="bonus-card">
+            <div class="lbl">🌟 Bonus Points</div>
+            <div class="pts">1,240 pts</div>
+            <div class="sub">≈ ₸1,240 discount on your next order</div>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px;">🎟️ My Coupons</div>
+          <div class="coupon-list">
+            <div class="coupon-item">
+              <div class="badge-emoji">🎟️</div>
+              <div class="info"><h4>SAVE10 — 10% Off</h4><p>Expires May 31 • Napoli Pizza</p></div>
+              <div class="code-badge">Active</div>
+            </div>
+            <div class="coupon-item">
+              <div class="badge-emoji">⭐</div>
+              <div class="info"><h4>BAKE20 — 20% Off</h4><p>Expires June 5 • Golden Crust</p></div>
+              <div class="code-badge">Active</div>
+            </div>
+          </div>
+          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px;">Account</div>
+          <div class="menu-list">
+            <div class="menu-item" onclick="go('order-history')"><div class="ic orange">🧾</div><span>Order History</span><i class="fas fa-chevron-right arrow"></i></div>
+            <div class="menu-item" onclick="go('eco-impact')"><div class="ic green">🌱</div><span>My Eco Impact</span><i class="fas fa-chevron-right arrow"></i></div>
+            <div class="menu-item" onclick="go('settings')"><div class="ic blue">⚙️</div><span>Settings</span><i class="fas fa-chevron-right arrow"></i></div>
+            <div class="menu-item" onclick="go('help')"><div class="ic orange">💬</div><span>Help & Support</span><i class="fas fa-chevron-right arrow"></i></div>
+          </div>
+          <div style="height:24px;"></div>
+          <div style="text-align:center;padding:16px 0;"><span style="font-size:13px;color:var(--text-2);">You saved <strong style="color:var(--green);">14 meals</strong> this month 🌱</span></div>
+        </div>
+        <div class="bottom-nav" style="bottom:0;">
+          <div class="nav-item" onclick="navTo('home',this)"><i class="fas fa-home"></i><span>Home</span></div>
+          <div class="nav-item" onclick="navTo('explore',this)"><i class="fas fa-compass"></i><span>Explore</span></div>
+          <div class="nav-center" onclick="go('cart')"><i class="fas fa-shopping-bag"></i></div>
+          <div class="nav-item active"><i class="fas fa-user"></i><span>Profile</span></div>
+          <div class="nav-item" onclick="navTo('settings',this)"><i class="fas fa-cog"></i><span>More</span></div>
+        </div>
+      </div>
+
+      <!-- ══ ORDER HISTORY ══ -->
+      <div class="screen" id="order-history">
+        <div class="screen-body">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('profile')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">Order History 🧾</div>
+          </div>
+          <div style="padding:0 20px var(--nav-h);">
+            <div class="order-item"><div class="order-item-top"><h4>🍕 Pizza Combo Box</h4><span class="order-status completed">Completed</span></div><div class="order-item-footer"><span class="date">May 7, 6:45 PM • Napoli Pizza</span><span class="price">₸1,050</span></div></div>
+            <div class="order-item"><div class="order-item-top"><h4>🥐 Bakery Morning Pack</h4><span class="order-status completed">Completed</span></div><div class="order-item-footer"><span class="date">May 6, 8:30 AM • Golden Crust</span><span class="price">₸720</span></div></div>
+            <div class="order-item"><div class="order-item-top"><h4>🍣 Sushi Set Box</h4><span class="order-status completed">Completed</span></div><div class="order-item-footer"><span class="date">May 4, 7:15 PM • Tokyo Roll</span><span class="price">₸2,600</span></div></div>
+            <div class="order-item"><div class="order-item-top"><h4>🍔 Double Burger Meal</h4><span class="order-status pending">Pending</span></div><div class="order-item-footer"><span class="date">May 9, 12:00 PM • Burger Hub</span><span class="price">₸1,200</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ECO IMPACT ══ -->
+      <div class="screen" id="eco-impact">
+        <div class="screen-body">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('profile')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">My Eco Impact 🌱</div>
+          </div>
+          <div style="padding:0 20px var(--nav-h);">
+            <div class="eco-hero">
+              <div style="font-size:48px;margin-bottom:8px;">🌍</div>
+              <div class="big-num">5.6</div>
+              <div class="unit">kg of food waste saved</div>
+              <div style="font-size:12px;opacity:0.8;margin-top:6px;">equivalent to saving 14 meals from landfill</div>
+            </div>
+            <div class="eco-stat-grid">
+              <div class="eco-stat"><div class="icon">🛍️</div><div class="val">14</div><div class="lbl">Orders placed</div></div>
+              <div class="eco-stat"><div class="icon">💨</div><div class="val">7.2<span style="font-size:12px;">kg</span></div><div class="lbl">CO₂ reduced</div></div>
+              <div class="eco-stat"><div class="icon">💧</div><div class="val">420<span style="font-size:12px;">L</span></div><div class="lbl">Water saved</div></div>
+              <div class="eco-stat"><div class="icon">🌳</div><div class="val">0.8</div><div class="lbl">Trees equivalent</div></div>
+            </div>
+            <div style="background:white;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);">
+              <h4 style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;">Your Impact Level</h4>
+              <div style="height:12px;background:var(--bg);border-radius:6px;overflow:hidden;"><div style="height:100%;width:56%;background:linear-gradient(90deg,var(--green),var(--green-light));border-radius:6px;"></div></div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--text-2);"><span>🌱 Seedling</span><span>🌿 Sprout (Current)</span><span>🌳 Tree</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ POPUP ══ -->
+      <div class="popup-overlay" id="popup-overlay" onclick="closePopup()">
+        <div class="popup-sheet" onclick="event.stopPropagation()">
+          <div class="sheet-handle"></div>
+          <div class="success-icon" id="popup-icon">✅</div>
+          <h3 id="popup-title">Order Confirmed!</h3>
+          <p id="popup-text">Your order is confirmed. Pick up between 6–9 PM tonight. You earned +120 bonus points!</p>
+          <button class="btn btn-primary" onclick="closePopup();go('home')">Awesome! 🎉</button>
+        </div>
+      </div>
+
+
+
+
+
+      <!-- ══ REWARDS ══ -->
+      <div class="screen" id="rewards">
+        <div class="screen-body" style="padding-bottom:var(--nav-h);">
+          <div style="background:linear-gradient(135deg,#FF8A00,#FF6B00);padding:56px 20px 28px;color:white;">
+            <div style="font-size:13px;opacity:0.85;margin-bottom:4px;">Your Balance</div>
+            <div style="font-family:'Sora',sans-serif;font-size:44px;font-weight:800;line-height:1;">1,240</div>
+            <div style="font-size:14px;opacity:0.9;margin-top:2px;">Bonus Points ≈ ₸1,240</div>
+            <div style="display:flex;gap:10px;margin-top:18px;">
+              <div style="flex:1;background:rgba(255,255,255,0.18);border-radius:12px;padding:12px;text-align:center;">
+                <div style="font-size:22px;">🛍️</div><div style="font-size:11px;margin-top:4px;">14 Orders</div>
+              </div>
+              <div style="flex:1;background:rgba(255,255,255,0.18);border-radius:12px;padding:12px;text-align:center;">
+                <div style="font-size:22px;">🌱</div><div style="font-size:11px;margin-top:4px;">14 Meals saved</div>
+              </div>
+              <div style="flex:1;background:rgba(255,255,255,0.18);border-radius:12px;padding:12px;text-align:center;">
+                <div style="font-size:22px;">🏅</div><div style="font-size:11px;margin-top:4px;">Sprout Level</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:20px 20px 0;">
+            <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px;">🏅 Level Progress</div>
+            <div style="background:white;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;"><span>🌿 Sprout</span><span style="color:var(--orange);">1,240 / 2,000 pts</span></div>
+              <div style="height:10px;background:var(--bg);border-radius:5px;overflow:hidden;"><div style="height:100%;width:62%;background:linear-gradient(90deg,var(--orange),#FF6B00);border-radius:5px;"></div></div>
+              <div style="font-size:11px;color:var(--text-2);margin-top:6px;">760 pts to reach 🌳 Tree level</div>
+            </div>
+            <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px;">🎟️ Active Coupons</div>
+            <div style="background:white;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+              <div style="width:44px;height:44px;background:var(--orange-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">🎟️</div>
+              <div style="flex:1;"><div style="font-size:14px;font-weight:700;color:var(--text);">SAVE10 — 10% Off</div><div style="font-size:12px;color:var(--text-2);margin-top:2px;">Expires May 31 • Napoli Pizza</div></div>
+              <div style="background:var(--orange-pale);color:var(--orange);font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;">Use</div>
+            </div>
+            <div style="background:white;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+              <div style="width:44px;height:44px;background:var(--green-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">⭐</div>
+              <div style="flex:1;"><div style="font-size:14px;font-weight:700;color:var(--text);">BAKE20 — 20% Off</div><div style="font-size:12px;color:var(--text-2);margin-top:2px;">Expires June 5 • Golden Crust</div></div>
+              <div style="background:var(--green-pale);color:var(--green);font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;">Use</div>
+            </div>
+            <div style="font-size:15px;font-weight:700;color:var(--text);margin:16px 0 12px;">⚡ How to earn points</div>
+            <div style="background:white;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+                <span style="font-size:24px;">🛍️</span><div><div style="font-size:13px;font-weight:600;color:var(--text);">Place an order</div><div style="font-size:11px;color:var(--text-2);">Earn points for every purchase</div></div><div style="margin-left:auto;font-size:13px;font-weight:700;color:var(--orange);">+50–200 pts</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+                <span style="font-size:24px;">⭐</span><div><div style="font-size:13px;font-weight:600;color:var(--text);">Leave a review</div><div style="font-size:11px;color:var(--text-2);">Rate your meal after pickup</div></div><div style="margin-left:auto;font-size:13px;font-weight:700;color:var(--orange);">+30 pts</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
+                <span style="font-size:24px;">👥</span><div><div style="font-size:13px;font-weight:600;color:var(--text);">Refer a friend</div><div style="font-size:11px;color:var(--text-2);">Both of you get bonus points</div></div><div style="margin-left:auto;font-size:13px;font-weight:700;color:var(--orange);">+150 pts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item" onclick="navTo('home',this)"><i class="fas fa-home"></i><span>Home</span></div>
+          <div class="nav-item" onclick="navTo('explore',this)"><i class="fas fa-compass"></i><span>Explore</span></div>
+          <div class="nav-center" onclick="go('cart')"><i class="fas fa-shopping-bag"></i></div>
+          <div class="nav-item active"><i class="fas fa-gift"></i><span>Rewards</span></div>
+          <div class="nav-item" onclick="navTo('profile',this)"><i class="fas fa-user"></i><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- ══ SETTINGS ══ -->
+      <div class="screen" id="settings">
+        <div class="screen-body" style="padding-bottom:var(--nav-h);">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('profile')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">Settings ⚙️</div>
+          </div>
+          <div style="padding:0 20px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Account</div>
+            <div class="menu-list" style="margin-bottom:20px;">
+              <div class="menu-item"><div class="ic blue">👤</div><span>Edit Profile</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item"><div class="ic orange">🔒</div><span>Change Password</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item"><div class="ic green">📱</div><span>Phone Number</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Notifications</div>
+            <div style="background:white;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;">
+              <div class="menu-item" style="justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:10px;"><div class="ic orange">🔔</div><span>Push Notifications</span></div>
+                <div style="width:44px;height:24px;background:var(--green);border-radius:12px;position:relative;cursor:pointer;" onclick="this.style.background=this.style.background==='' || this.style.background==='rgb(34, 197, 94)'?'#ccc':'var(--green)'"><div style="position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:2px;right:2px;transition:all 0.2s;"></div></div>
+              </div>
+              <div class="menu-item" style="justify-content:space-between;border-top:1px solid var(--border);">
+                <div style="display:flex;align-items:center;gap:10px;"><div class="ic blue">📧</div><span>Email Updates</span></div>
+                <div style="width:44px;height:24px;background:#ccc;border-radius:12px;position:relative;cursor:pointer;" onclick="this.style.background=this.style.background==='rgb(204, 204, 204)' || this.style.background==='#ccc'?'var(--green)':'#ccc'"><div style="position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:2px;left:2px;transition:all 0.2s;"></div></div>
+              </div>
+              <div class="menu-item" style="justify-content:space-between;border-top:1px solid var(--border);">
+                <div style="display:flex;align-items:center;gap:10px;"><div class="ic green">🌱</div><span>Eco Impact Alerts</span></div>
+                <div style="width:44px;height:24px;background:var(--green);border-radius:12px;position:relative;cursor:pointer;"><div style="position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:2px;right:2px;"></div></div>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Preferences</div>
+            <div class="menu-list" style="margin-bottom:20px;">
+              <div class="menu-item" onclick="go('prefs')"><div class="ic orange">🍕</div><span>Food Preferences</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item"><div class="ic green">📍</div><span>Delivery Location</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item"><div class="ic blue">🌐</div><span>Language</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Privacy & Legal</div>
+            <div class="menu-list" style="margin-bottom:24px;">
+              <div class="menu-item"><div class="ic blue">🛡️</div><span>Privacy Policy</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item"><div class="ic orange">📄</div><span>Terms of Service</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+            <button class="btn" style="background:rgba(239,68,68,0.1);color:#EF4444;border:none;font-weight:700;" onclick="go('auth')"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+            <div style="text-align:center;margin-top:12px;font-size:11px;color:var(--text-3);">Daily Tagam v4.0.0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ HELP & SUPPORT ══ -->
+      <div class="screen" id="help">
+        <div class="screen-body" style="padding-bottom:var(--nav-h);">
+          <div class="page-header">
+            <div class="back-btn-inline" onclick="goBack('profile')"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-header-title">Help & Support 💬</div>
+          </div>
+          <div style="padding:0 20px;">
+            <div style="background:linear-gradient(135deg,var(--orange-pale),var(--green-pale));border-radius:var(--radius);padding:20px;margin-bottom:20px;text-align:center;">
+              <div style="font-size:40px;margin-bottom:8px;">🤝</div>
+              <div style="font-size:16px;font-weight:700;color:var(--text);">How can we help?</div>
+              <div style="font-size:13px;color:var(--text-2);margin-top:4px;">Average response time: under 2 hours</div>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Common Questions</div>
+            <div style="background:white;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;">
+              <div class="menu-item" style="border-bottom:1px solid var(--border);"><div class="ic orange">❓</div><span>How do I pick up my order?</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item" style="border-bottom:1px solid var(--border);"><div class="ic orange">💳</div><span>Payment & refund policy</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item" style="border-bottom:1px solid var(--border);"><div class="ic green">🌱</div><span>How are eco points calculated?</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item"><div class="ic blue">🎟️</div><span>How to use coupons?</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Contact Us</div>
+            <div style="background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;">
+              <div class="menu-item" style="border-bottom:1px solid var(--border);"><div style="width:36px;height:36px;background:rgba(37,211,102,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">💬</div><span>WhatsApp Chat</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item" style="border-bottom:1px solid var(--border);"><div style="width:36px;height:36px;background:var(--orange-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">📧</div><span>Email Support</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="menu-item"><div style="width:36px;height:36px;background:var(--green-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">📞</div><span>Call +7 727 XXX XX XX</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+            <div style="background:var(--orange-pale);border-radius:var(--radius);padding:16px;text-align:center;">
+              <div style="font-size:13px;font-weight:600;color:var(--text);">Rate the app</div>
+              <div style="font-size:28px;margin:8px 0;">⭐⭐⭐⭐⭐</div>
+              <div style="font-size:12px;color:var(--text-2);">Your feedback helps us improve</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ SETTINGS ══ -->
+      <div class="screen biz-screen" id="biz-settings">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-page-header">
+            <div class="back-btn-inline" style="background:var(--biz-card);border:1px solid var(--biz-border);color:var(--biz-text);" onclick="bizGoBack('biz-profile')"><i class="fas fa-chevron-left"></i></div>
+            <div class="biz-page-header-title">Settings ⚙️</div>
+          </div>
+          <div style="padding:0 16px;">
+            <div style="font-size:11px;font-weight:700;color:var(--biz-text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Restaurant Info</div>
+            <div style="background:var(--biz-card);border:1px solid var(--biz-border);border-radius:14px;overflow:hidden;margin-bottom:16px;">
+              <div class="biz-menu-item" style="border-bottom:1px solid var(--biz-border);"><div class="ic">🍕</div><span>Restaurant Name</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="biz-menu-item" style="border-bottom:1px solid var(--biz-border);"><div class="ic">📍</div><span>Address & Location</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="biz-menu-item"><div class="ic">🕐</div><span>Operating Hours</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:var(--biz-text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Notifications</div>
+            <div style="background:var(--biz-card);border:1px solid var(--biz-border);border-radius:14px;overflow:hidden;margin-bottom:16px;">
+              <div class="biz-menu-item" style="border-bottom:1px solid var(--biz-border);justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:10px;"><div class="ic">🔔</div><span style="font-size:13px;font-weight:600;color:var(--biz-text);">New Order Alerts</span></div>
+                <div style="width:44px;height:24px;background:var(--biz-accent);border-radius:12px;position:relative;cursor:pointer;"><div style="position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:2px;right:2px;"></div></div>
+              </div>
+              <div class="biz-menu-item" style="justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:10px;"><div class="ic">📊</div><span style="font-size:13px;font-weight:600;color:var(--biz-text);">Daily Summary</span></div>
+                <div style="width:44px;height:24px;background:var(--biz-accent-2);border-radius:12px;position:relative;cursor:pointer;"><div style="position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:2px;right:2px;"></div></div>
+              </div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:var(--biz-text-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Billing & Plan</div>
+            <div style="background:var(--biz-card);border:1px solid var(--biz-border);border-radius:14px;overflow:hidden;margin-bottom:20px;">
+              <div class="biz-menu-item" style="border-bottom:1px solid var(--biz-border);"><div class="ic">💳</div><span>Payment Method</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="biz-menu-item"><div class="ic">📄</div><span>Subscription Plan</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+            <button class="btn btn-biz" style="background:rgba(255,107,107,0.15);color:#FF6B6B;box-shadow:none;" onclick="go('auth')"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ HELP ══ -->
+      <div class="screen biz-screen" id="biz-help">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-page-header">
+            <div class="back-btn-inline" style="background:var(--biz-card);border:1px solid var(--biz-border);color:var(--biz-text);" onclick="bizGoBack('biz-profile')"><i class="fas fa-chevron-left"></i></div>
+            <div class="biz-page-header-title">Help & Support 💬</div>
+          </div>
+          <div style="padding:0 16px;">
+            <div style="background:linear-gradient(135deg,rgba(108,99,255,0.2),rgba(0,212,170,0.1));border:1px solid var(--biz-border);border-radius:14px;padding:20px;margin-bottom:16px;text-align:center;">
+              <div style="font-size:40px;margin-bottom:8px;">🤝</div>
+              <div style="font-size:15px;font-weight:700;color:var(--biz-text);">Business Support</div>
+              <div style="font-size:12px;color:var(--biz-text-2);margin-top:4px;">Priority support for business accounts</div>
+            </div>
+            <div style="background:var(--biz-card);border:1px solid var(--biz-border);border-radius:14px;overflow:hidden;margin-bottom:16px;">
+              <div class="biz-menu-item" style="border-bottom:1px solid var(--biz-border);"><div class="ic">❓</div><span>How to publish a deal?</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="biz-menu-item" style="border-bottom:1px solid var(--biz-border);"><div class="ic">📊</div><span>Understanding analytics</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="biz-menu-item"><div class="ic">💳</div><span>Billing & commissions</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+            <div style="background:var(--biz-card);border:1px solid var(--biz-border);border-radius:14px;overflow:hidden;">
+              <div class="biz-menu-item" style="border-bottom:1px solid var(--biz-border);"><div class="ic">💬</div><span>WhatsApp Business Line</span><i class="fas fa-chevron-right arrow"></i></div>
+              <div class="biz-menu-item"><div class="ic">📧</div><span>business@dailytagam.kz</span><i class="fas fa-chevron-right arrow"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ SCREENS — rendered inside same phone after login ══ -->
+      <!-- ══ BIZ SPLASH / LOGIN ══ -->
+      <div class="screen biz-screen" id="biz-login" style="background:linear-gradient(150deg,#FFF8F0 0%,#F0FDF4 50%,#FFF8F0 100%);">
+        <div class="screen-body" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:56px 32px 48px;">
+          <!-- Unified Daily Tagam logo — same as splash -->
+          <div class="splash-logo" style="margin-bottom:20px;">
+            <svg width="78" height="78" viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="39" cy="52" rx="26" ry="14" fill="rgba(255,255,255,0.18)"/>
+              <path d="M39 52 C39 52 18 38 22 22 C26 8 54 8 56 22 C58 36 39 52 39 52Z" fill="rgba(255,255,255,0.9)"/>
+              <path d="M39 52 C39 52 28 42 30 30 C32 20 48 20 48 30 C48 40 39 52 39 52Z" fill="rgba(255,255,255,0.4)"/>
+              <path d="M39 52 L39 62" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M39 57 C39 57 44 53 47 56" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="splash-title" style="margin-bottom:4px;">Daily <span>Tagam</span></div>
+          <div style="font-size:14px;color:var(--text-2);margin-bottom:32px;">Business Dashboard</div>
+          <!-- This screen is for prototyping; real app routes from unified auth -->
+          <div style="background:var(--orange-pale);border:1.5px solid rgba(255,138,0,0.25);border-radius:12px;padding:14px 16px;font-size:12px;color:var(--text-2);width:100%;margin-bottom:20px;line-height:1.5;">
+            <strong style="color:var(--text);">You're signed in as a Business account.</strong><br>Welcome to your Restaurant Dashboard.
+          </div>
+          <button class="btn btn-primary" onclick="unifiedGo('biz-dash')" style="margin-bottom:12px;">Open Dashboard <i class="fas fa-arrow-right"></i></button>
+          <button class="btn btn-secondary btn-sm" onclick="unifiedGo('auth')" style="width:100%;">← Sign out</button>
+          <div style="margin-top:32px;display:flex;gap:24px;">
+            <div style="text-align:center;"><div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--orange);">2.4K</div><div style="font-size:10px;color:var(--text-2);">Meals Saved</div></div>
+            <div style="text-align:center;"><div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--orange);">180+</div><div style="font-size:10px;color:var(--text-2);">Partners</div></div>
+            <div style="text-align:center;"><div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--orange);">70%</div><div style="font-size:10px;color:var(--text-2);">Max Off</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ DASHBOARD ══ -->
+      <div class="screen biz-screen" id="biz-dash">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-top-bar">
+            <div><div class="title">Napoli Pizza 🍕</div><div class="subtitle">Restaurant Panel</div></div>
+            <div style="display:flex;gap:8px;">
+              <div class="biz-icon-btn" onclick="bizGo('biz-notifications')"><i class="fas fa-bell"></i><div class="biz-badge">2</div></div>
+              <div class="biz-icon-btn" onclick="bizGo('biz-profile')"><i class="fas fa-user"></i></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;padding:12px 16px;overflow-x:auto;">
+            <div class="biz-cat-pill active" onclick="bizFilter(this)">Today</div>
+            <div class="biz-cat-pill" onclick="bizFilter(this)">This Week</div>
+            <div class="biz-cat-pill" onclick="bizFilter(this)">This Month</div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card accent-purple"><div class="kpi-icon">🍽️</div><div class="kpi-val">28</div><div class="kpi-lbl">Meals Sold</div><div class="kpi-change up">↑ +12% vs yesterday</div></div>
+            <div class="kpi-card accent-teal"><div class="kpi-icon">♻️</div><div class="kpi-val">11.2<span style="font-size:14px;">kg</span></div><div class="kpi-lbl">Waste Saved</div><div class="kpi-change up">↑ +8% this week</div></div>
+            <div class="kpi-card accent-orange"><div class="kpi-icon">💰</div><div class="kpi-val">₸42K</div><div class="kpi-lbl">Revenue Today</div><div class="kpi-change up">↑ +5% vs avg</div></div>
+            <div class="kpi-card accent-pink"><div class="kpi-icon">⭐</div><div class="kpi-val">4.8</div><div class="kpi-lbl">Rating</div><div class="kpi-change up">↑ 312 reviews</div></div>
+          </div>
+
+          <div class="biz-section-title">🔴 Live Orders <span class="biz-see-all" onclick="bizGo('biz-orders')">Manage all</span></div>
+          <div class="order-live-item">
+            <div class="order-live-icon">🍕</div>
+            <div class="order-live-info"><h4>Order #1042 — Aizat B.</h4><p>Pizza Combo × 2 • ₸2,100</p></div>
+            <span class="order-live-status new">New</span>
+          </div>
+          <div class="order-live-item">
+            <div class="order-live-icon">🥗</div>
+            <div class="order-live-info"><h4>Order #1041 — Dana K.</h4><p>Caesar Salad × 1 • ₸900</p></div>
+            <span class="order-live-status ready">Ready</span>
+          </div>
+          <div class="order-live-item">
+            <div class="order-live-icon">🍞</div>
+            <div class="order-live-info"><h4>Order #1040 — Marat S.</h4><p>Bread Bundle × 3 • ₸1,800</p></div>
+            <span class="order-live-status done">Done</span>
+          </div>
+
+          <div class="biz-section-title" style="margin-top:12px;">🔥 Active Deals <span class="biz-see-all" onclick="bizGo('biz-add-food')">+ Add</span></div>
+          <div class="deal-active-item">
+            <div class="deal-active-img"><img src="pizza.jpg" alt="" onerror="this.outerHTML='🍕'"></div>
+            <div class="deal-active-info"><h4>Pizza Combo Box</h4><p>5 remaining • 70% OFF • ends 9 PM</p></div>
+            <span class="deal-active-pill live">Live</span>
+          </div>
+          <div class="deal-active-item">
+            <div class="deal-active-img"><img src="salad.jpg" alt="" onerror="this.outerHTML='🥗'"></div>
+            <div class="deal-active-info"><h4>Caesar Salad Pack</h4><p>2 remaining • 55% OFF • ends 8 PM</p></div>
+            <span class="deal-active-pill ending">Ending</span>
+          </div>
+          <div class="deal-active-item">
+            <div class="deal-active-img"><img src="bakery.jpg" alt="" onerror="this.outerHTML='🍞'"></div>
+            <div class="deal-active-info"><h4>Bread Bundle</h4><p>8 remaining • 40% OFF • ends 10 PM</p></div>
+            <span class="deal-active-pill live">Live</span>
+          </div>
+          <div style="padding:12px 16px 4px;"><button class="btn btn-biz" onclick="bizGo('biz-add-food')"><i class="fas fa-plus"></i> Add New Deal</button></div>
+          <div style="height:16px;"></div>
+        </div>
+        <div class="biz-nav">
+          <div class="nav-item active" onclick="bizNavTo('biz-dash',this)"><i class="fas fa-chart-pie"></i><span>Dashboard</span></div>
+          <div class="nav-item" onclick="bizNavTo('biz-analytics',this)"><i class="fas fa-chart-bar"></i><span>Analytics</span></div>
+          <div class="nav-center" onclick="bizGo('biz-add-food')"><i class="fas fa-plus"></i></div>
+          <div class="nav-item" onclick="bizNavTo('biz-coupons',this)"><i class="fas fa-tag"></i><span>Coupons</span></div>
+          <div class="nav-item" onclick="bizNavTo('biz-profile',this)"><i class="fas fa-store"></i><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ ANALYTICS ══ -->
+      <div class="screen biz-screen" id="biz-analytics">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-top-bar"><div class="title">Analytics 📊</div><div class="biz-icon-btn"><i class="fas fa-download"></i></div></div>
+
+          <div class="metric-pills-row" style="margin-top:12px;">
+            <div class="metric-pill"><span class="label">Total Sales:</span><span class="val">186</span></div>
+            <div class="metric-pill"><span class="label">Waste:</span><span class="val">74.4 kg</span></div>
+            <div class="metric-pill"><span class="label">Coupons:</span><span class="val">43 used</span></div>
+            <div class="metric-pill"><span class="label">Users:</span><span class="val">128</span></div>
+          </div>
+
+          <div class="analytics-card">
+            <h4>Daily Revenue (₸) — This Week</h4>
+            <div class="biz-bar-chart" id="biz-sales-chart">
+              <div class="biz-bar-col"><div class="biz-bar purple" style="height:44px;"></div><div class="biz-bar-label">Mon</div></div>
+              <div class="biz-bar-col"><div class="biz-bar purple" style="height:62px;"></div><div class="biz-bar-label">Tue</div></div>
+              <div class="biz-bar-col"><div class="biz-bar purple" style="height:55px;"></div><div class="biz-bar-label">Wed</div></div>
+              <div class="biz-bar-col"><div class="biz-bar purple" style="height:78px;"></div><div class="biz-bar-label">Thu</div></div>
+              <div class="biz-bar-col"><div class="biz-bar purple" style="height:80px;"></div><div class="biz-bar-label">Fri</div></div>
+              <div class="biz-bar-col"><div class="biz-bar purple" style="height:70px;"></div><div class="biz-bar-label">Sat</div></div>
+              <div class="biz-bar-col"><div class="biz-bar purple" style="height:40px;"></div><div class="biz-bar-label">Sun</div></div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <h4>Food Waste Saved (kg)</h4>
+            <div class="biz-bar-chart">
+              <div class="biz-bar-col"><div class="biz-bar teal" style="height:32px;"></div><div class="biz-bar-label">Mon</div></div>
+              <div class="biz-bar-col"><div class="biz-bar teal" style="height:48px;"></div><div class="biz-bar-label">Tue</div></div>
+              <div class="biz-bar-col"><div class="biz-bar teal" style="height:42px;"></div><div class="biz-bar-label">Wed</div></div>
+              <div class="biz-bar-col"><div class="biz-bar teal" style="height:65px;"></div><div class="biz-bar-label">Thu</div></div>
+              <div class="biz-bar-col"><div class="biz-bar teal" style="height:72px;"></div><div class="biz-bar-label">Fri</div></div>
+              <div class="biz-bar-col"><div class="biz-bar teal" style="height:58px;"></div><div class="biz-bar-label">Sat</div></div>
+              <div class="biz-bar-col"><div class="biz-bar teal" style="height:28px;"></div><div class="biz-bar-label">Sun</div></div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <h4>Top Performing Items</h4>
+            <div class="top-item-row"><span class="top-item-rank">#1</span><div class="top-item-info"><div class="name">🍕 Pizza Combo</div><div class="bar-wrap"><div class="top-item-bar" style="width:75%;"></div></div></div><span class="top-item-val">67 sold</span></div>
+            <div class="top-item-row"><span class="top-item-rank">#2</span><div class="top-item-info"><div class="name">🥗 Caesar Salad</div><div class="bar-wrap"><div class="top-item-bar" style="width:54%;"></div></div></div><span class="top-item-val">48 sold</span></div>
+            <div class="top-item-row"><span class="top-item-rank">#3</span><div class="top-item-info"><div class="name">🍞 Bread Bundle</div><div class="bar-wrap"><div class="top-item-bar" style="width:43%;"></div></div></div><span class="top-item-val">38 sold</span></div>
+            <div class="top-item-row"><span class="top-item-rank">#4</span><div class="top-item-info"><div class="name">🍔 Burger Meal</div><div class="bar-wrap"><div class="top-item-bar" style="width:30%;"></div></div></div><span class="top-item-val">28 sold</span></div>
+          </div>
+
+          <!-- Waste Tracker -->
+          <div class="biz-section-title">♻️ Waste Tracker</div>
+          <div class="waste-card">
+            <div class="waste-big">74.4 kg</div>
+            <div class="waste-lbl">total food waste saved this month</div>
+            <div class="waste-items">
+              <div class="waste-item"><span class="name">🍕 Pizza</span><div class="bar-wrap"><div class="bar-fill" style="width:70%;"></div></div><span class="val">28 kg</span></div>
+              <div class="waste-item"><span class="name">🥗 Salad</span><div class="bar-wrap"><div class="bar-fill" style="width:45%;"></div></div><span class="val">18 kg</span></div>
+              <div class="waste-item"><span class="name">🍞 Bread</span><div class="bar-wrap"><div class="bar-fill" style="width:35%;"></div></div><span class="val">14 kg</span></div>
+              <div class="waste-item"><span class="name">🍔 Burgers</span><div class="bar-wrap"><div class="bar-fill" style="width:25%;"></div></div><span class="val">10 kg</span></div>
+              <div class="waste-item"><span class="name">🍰 Desserts</span><div class="bar-wrap"><div class="bar-fill" style="width:10%;"></div></div><span class="val">4.4 kg</span></div>
+            </div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+        <div class="biz-nav">
+          <div class="nav-item" onclick="bizNavTo('biz-dash',this)"><i class="fas fa-chart-pie"></i><span>Dashboard</span></div>
+          <div class="nav-item active" onclick="bizNavTo('biz-analytics',this)"><i class="fas fa-chart-bar"></i><span>Analytics</span></div>
+          <div class="nav-center" onclick="bizGo('biz-add-food')"><i class="fas fa-plus"></i></div>
+          <div class="nav-item" onclick="bizNavTo('biz-coupons',this)"><i class="fas fa-tag"></i><span>Coupons</span></div>
+          <div class="nav-item" onclick="bizNavTo('biz-profile',this)"><i class="fas fa-store"></i><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ ADD FOOD ══ -->
+      <div class="screen biz-screen" id="biz-add-food">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-page-header">
+            <div class="back-btn-inline" style="background:var(--biz-card);border:1px solid var(--biz-border);color:var(--biz-text);" onclick="bizGoBack('biz-dash')"><i class="fas fa-chevron-left"></i></div>
+            <div class="biz-page-header-title">Add New Deal</div>
+          </div>
+
+          <div class="biz-form-section">
+            <h4>📸 Food Photo</h4>
+            <div class="biz-upload-zone"><i class="fas fa-camera"></i><span>Upload food photo</span><span style="font-size:10px;color:var(--biz-text-2);">JPG, PNG up to 10MB</span></div>
+          </div>
+
+          <div class="biz-form-section">
+            <h4>📋 Deal Details</h4>
+            <input class="biz-input" type="text" placeholder="Food name (e.g. Pizza Combo)">
+            <input class="biz-input" type="text" placeholder="Description">
+            <div class="biz-input-row">
+              <input class="biz-input" type="text" placeholder="Original price (₸)" style="margin-bottom:0;">
+              <input class="biz-input" type="text" placeholder="Discount %" style="margin-bottom:0;">
+            </div>
+            <div style="height:10px;"></div>
+            <div class="biz-input-row">
+              <input class="biz-input" type="text" placeholder="Qty available" style="margin-bottom:0;">
+              <input class="biz-input" type="text" placeholder="Pickup time" style="margin-bottom:0;">
+            </div>
+          </div>
+
+          <div class="biz-form-section">
+            <h4>🏷️ Category</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <div class="biz-cat-pill active" onclick="toggleBizCat(this)">🍕 Pizza</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">🥗 Salad</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">🍞 Bread</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">🍰 Dessert</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">🍔 Burger</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">🍜 Asian</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">🍣 Sushi</div>
+            </div>
+          </div>
+
+          <div class="biz-form-section">
+            <h4>🎟️ Coupon (Optional)</h4>
+            <input class="biz-input" type="text" placeholder="Coupon code (e.g. SAVE10)">
+            <input class="biz-input" type="text" placeholder="Coupon discount %" style="margin-bottom:0;">
+          </div>
+
+          <div style="padding:0 16px 16px;"><button class="btn btn-biz" onclick="showBizPublished()"><i class="fas fa-rocket"></i> Publish Deal</button></div>
+        </div>
+        <div class="biz-nav">
+          <div class="nav-item" onclick="bizNavTo('biz-dash',this)"><i class="fas fa-chart-pie"></i><span>Dashboard</span></div>
+          <div class="nav-item" onclick="bizNavTo('biz-analytics',this)"><i class="fas fa-chart-bar"></i><span>Analytics</span></div>
+          <div class="nav-center" onclick="bizGo('biz-add-food')"><i class="fas fa-plus"></i></div>
+          <div class="nav-item" onclick="bizNavTo('biz-coupons',this)"><i class="fas fa-tag"></i><span>Coupons</span></div>
+          <div class="nav-item" onclick="bizNavTo('biz-profile',this)"><i class="fas fa-store"></i><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ COUPONS ══ -->
+      <div class="screen biz-screen" id="biz-coupons">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-top-bar"><div class="title">Coupons & Discounts 🎟️</div><div class="biz-icon-btn" onclick="bizGo('biz-add-coupon')"><i class="fas fa-plus"></i></div></div>
+
+          <div style="padding:12px 16px;font-size:12px;color:var(--biz-text-2);">Active coupons sent to customers</div>
+
+          <div class="coupon-biz-card">
+            <div class="coupon-biz-icon">🎟️</div>
+            <div class="coupon-biz-info"><h4>SAVE10 — 10% Off</h4><p>Used 43 times • Expires May 31</p></div>
+            <span class="coupon-biz-badge">Active</span>
+          </div>
+          <div class="coupon-biz-card">
+            <div class="coupon-biz-icon">⭐</div>
+            <div class="coupon-biz-info"><h4>BAKE20 — 20% Off</h4><p>Used 18 times • Expires June 5</p></div>
+            <span class="coupon-biz-badge">Active</span>
+          </div>
+          <div class="coupon-biz-card">
+            <div class="coupon-biz-icon">🎉</div>
+            <div class="coupon-biz-info"><h4>WELCOME15 — 15% Off</h4><p>Used 72 times • New users only</p></div>
+            <span class="coupon-biz-badge">Active</span>
+          </div>
+          <div class="coupon-biz-card" style="opacity:0.5;">
+            <div class="coupon-biz-icon">🏷️</div>
+            <div class="coupon-biz-info"><h4>FLASH50 — 50% Off</h4><p>Used 120 times • Expired</p></div>
+            <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;background:rgba(255,107,107,0.2);color:#FF6B6B;">Expired</span>
+          </div>
+
+          <div style="padding:12px 16px 4px;">
+            <button class="btn btn-biz" onclick="bizGo('biz-add-coupon')"><i class="fas fa-plus"></i> Create New Coupon</button>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+        <div class="biz-nav">
+          <div class="nav-item" onclick="bizNavTo('biz-dash',this)"><i class="fas fa-chart-pie"></i><span>Dashboard</span></div>
+          <div class="nav-item" onclick="bizNavTo('biz-analytics',this)"><i class="fas fa-chart-bar"></i><span>Analytics</span></div>
+          <div class="nav-center" onclick="bizGo('biz-add-food')"><i class="fas fa-plus"></i></div>
+          <div class="nav-item active" onclick="bizNavTo('biz-coupons',this)"><i class="fas fa-tag"></i><span>Coupons</span></div>
+          <div class="nav-item" onclick="bizNavTo('biz-profile',this)"><i class="fas fa-store"></i><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ ADD COUPON ══ -->
+      <div class="screen biz-screen" id="biz-add-coupon">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-page-header">
+            <div class="back-btn-inline" style="background:var(--biz-card);border:1px solid var(--biz-border);color:var(--biz-text);" onclick="bizGoBack('biz-coupons')"><i class="fas fa-chevron-left"></i></div>
+            <div class="biz-page-header-title">Create Coupon</div>
+          </div>
+          <div class="biz-form-section">
+            <h4>Coupon Details</h4>
+            <input class="biz-input" type="text" placeholder="Coupon code (e.g. SUMMER20)">
+            <input class="biz-input" type="text" placeholder="Discount amount or %">
+            <div class="biz-input-row">
+              <input class="biz-input" type="text" placeholder="Min. order value" style="margin-bottom:0;">
+              <input class="biz-input" type="text" placeholder="Max uses" style="margin-bottom:0;">
+            </div>
+            <div style="height:10px;"></div>
+            <input class="biz-input" type="text" placeholder="Expiry date" style="margin-bottom:0;">
+          </div>
+          <div class="biz-form-section">
+            <h4>Target Audience</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <div class="biz-cat-pill active" onclick="toggleBizCat(this)">All customers</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">New users</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">Loyal users</div>
+              <div class="biz-cat-pill" onclick="toggleBizCat(this)">Inactive users</div>
+            </div>
+          </div>
+          <div style="padding:0 16px 16px;"><button class="btn btn-biz" onclick="showBizCoupon()"><i class="fas fa-tag"></i> Create & Activate Coupon</button></div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ ORDERS ══ -->
+      <div class="screen biz-screen" id="biz-orders">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-page-header">
+            <div class="back-btn-inline" style="background:var(--biz-card);border:1px solid var(--biz-border);color:var(--biz-text);" onclick="bizGoBack('biz-dash')"><i class="fas fa-chevron-left"></i></div>
+            <div class="biz-page-header-title">Order Management</div>
+          </div>
+          <div style="display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;">
+            <div class="biz-cat-pill active" onclick="toggleBizCat(this)">All</div>
+            <div class="biz-cat-pill" onclick="toggleBizCat(this)">New</div>
+            <div class="biz-cat-pill" onclick="toggleBizCat(this)">Ready</div>
+            <div class="biz-cat-pill" onclick="toggleBizCat(this)">Done</div>
+          </div>
+          <div class="biz-order-full">
+            <div class="biz-order-top"><h4>#1042 — Aizat B.</h4><span class="order-live-status new">New</span></div>
+            <div class="biz-order-items">🍕 Pizza Combo × 2 &nbsp;•&nbsp; ₸2,100 &nbsp;•&nbsp; Pickup: 6–9 PM</div>
+            <div class="biz-order-footer"><span class="price">₸2,100</span><div class="biz-order-actions"><button class="biz-action-btn accept">Accept</button><button class="biz-action-btn reject">Reject</button></div></div>
+          </div>
+          <div class="biz-order-full">
+            <div class="biz-order-top"><h4>#1041 — Dana K.</h4><span class="order-live-status ready">Ready</span></div>
+            <div class="biz-order-items">🥗 Caesar Salad × 1 &nbsp;•&nbsp; ₸900 &nbsp;•&nbsp; Pickup: 5–8 PM</div>
+            <div class="biz-order-footer"><span class="price">₸900</span><div class="biz-order-actions"><button class="biz-action-btn done">Mark Done</button></div></div>
+          </div>
+          <div class="biz-order-full">
+            <div class="biz-order-top"><h4>#1040 — Marat S.</h4><span class="order-live-status done">Done</span></div>
+            <div class="biz-order-items">🍞 Bread Bundle × 3 &nbsp;•&nbsp; ₸1,800 &nbsp;•&nbsp; Picked up ✓</div>
+            <div class="biz-order-footer"><span class="price">₸1,800</span><div class="biz-order-actions"></div></div>
+          </div>
+          <div class="biz-order-full">
+            <div class="biz-order-top"><h4>#1039 — Zarina M.</h4><span class="order-live-status new">New</span></div>
+            <div class="biz-order-items">🍕 Pizza Combo × 1 + 🥗 Salad × 2 &nbsp;•&nbsp; Pickup: 7–9 PM</div>
+            <div class="biz-order-footer"><span class="price">₸2,850</span><div class="biz-order-actions"><button class="biz-action-btn accept">Accept</button><button class="biz-action-btn reject">Reject</button></div></div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ NOTIFICATIONS ══ -->
+      <div class="screen biz-screen" id="biz-notifications">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-page-header">
+            <div class="back-btn-inline" style="background:var(--biz-card);border:1px solid var(--biz-border);color:var(--biz-text);" onclick="bizGoBack('biz-dash')"><i class="fas fa-chevron-left"></i></div>
+            <div class="biz-page-header-title">Notifications</div>
+          </div>
+          <div style="padding:0 16px var(--nav-h);">
+            <div class="order-live-item"><div class="order-live-icon" style="background:rgba(0,212,170,0.15);">🛍️</div><div class="order-live-info"><h4>New Order #1042 received</h4><p>Aizat B. ordered Pizza Combo × 2 — ₸2,100</p></div><span class="order-live-status new">2m</span></div>
+            <div class="order-live-item"><div class="order-live-icon" style="background:rgba(255,138,0,0.15);">⚠️</div><div class="order-live-info"><h4>Caesar Salad — ending soon</h4><p>Only 2 items remaining. Consider adding more.</p></div><span class="order-live-status ready">15m</span></div>
+            <div class="order-live-item"><div class="order-live-icon" style="background:rgba(108,99,255,0.15);">⭐</div><div class="order-live-info"><h4>New review received: 5★</h4><p>"Amazing deal, very fresh!" — Dana K.</p></div><span class="order-live-status done">1h</span></div>
+            <div class="order-live-item"><div class="order-live-icon" style="background:rgba(0,212,170,0.15);">📈</div><div class="order-live-info"><h4>Daily target reached!</h4><p>You've sold 28 meals today. Great performance!</p></div><span class="order-live-status done">2h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BIZ PROFILE ══ -->
+      <div class="screen biz-screen" id="biz-profile">
+        <div class="screen-body" style="background:var(--biz-bg);padding-top:56px;padding-bottom:var(--nav-h);">
+          <div class="biz-top-bar"><div class="title">Restaurant Profile 🏪</div><div class="biz-icon-btn"><i class="fas fa-edit"></i></div></div>
+          <div style="height:12px;"></div>
+          <div class="biz-profile-header">
+            <div class="biz-avatar">🍕</div>
+            <div class="biz-rest-name">Napoli Pizza</div>
+            <div class="biz-rest-sub">📍 Almaty, Kazakhstan &nbsp;•&nbsp; Pizza & Italian</div>
+            <div class="biz-profile-stat-row">
+              <div class="biz-profile-stat"><div class="val">4.8</div><div class="lbl">Rating</div></div>
+              <div class="biz-profile-stat"><div class="val">312</div><div class="lbl">Reviews</div></div>
+              <div class="biz-profile-stat"><div class="val">186</div><div class="lbl">Total Sales</div></div>
+            </div>
+          </div>
+          <div class="biz-section-title">Restaurant Settings</div>
+          <div class="biz-menu-item" onclick="bizGo('biz-add-food')"><div class="ic">🍕</div><span>Manage Deals</span><i class="fas fa-chevron-right arrow"></i></div>
+          <div class="biz-menu-item" onclick="bizGo('biz-coupons')"><div class="ic">🎟️</div><span>Coupons & Discounts</span><i class="fas fa-chevron-right arrow"></i></div>
+          <div class="biz-menu-item" onclick="bizGo('biz-orders')"><div class="ic">📦</div><span>Order History</span><i class="fas fa-chevron-right arrow"></i></div>
+          <div class="biz-menu-item" onclick="bizGo('biz-analytics')"><div class="ic">📊</div><span>Analytics & Reports</span><i class="fas fa-chevron-right arrow"></i></div>
+          <div class="biz-menu-item" onclick="bizGo('biz-settings')"><div class="ic">⚙️</div><span>Settings</span><i class="fas fa-chevron-right arrow"></i></div>
+          <div class="biz-menu-item" onclick="bizGo('biz-help')"><div class="ic">💬</div><span>Help & Support</span><i class="fas fa-chevron-right arrow"></i></div>
+          <div style="padding:16px 16px 4px;"><button class="btn btn-biz" style="background:rgba(255,107,107,0.15);color:#FF6B6B;box-shadow:none;" onclick="go('auth')"><i class="fas fa-sign-out-alt"></i> Sign Out</button></div>
+          <div style="height:16px;"></div>
+        </div>
+        <div class="biz-nav">
+          <div class="nav-item" onclick="bizNavTo('biz-dash',this)"><i class="fas fa-chart-pie"></i><span>Dashboard</span></div>
+          <div class="nav-item" onclick="bizNavTo('biz-analytics',this)"><i class="fas fa-chart-bar"></i><span>Analytics</span></div>
+          <div class="nav-center" onclick="bizGo('biz-add-food')"><i class="fas fa-plus"></i></div>
+          <div class="nav-item" onclick="bizNavTo('biz-coupons',this)"><i class="fas fa-tag"></i><span>Coupons</span></div>
+          <div class="nav-item active" onclick="bizNavTo('biz-profile',this)"><i class="fas fa-store"></i><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- BIZ POPUP -->
+      <div class="popup-overlay" id="biz-popup-overlay" onclick="closeBizPopup()">
+        <div class="popup-sheet biz-popup" onclick="event.stopPropagation()">
+          <div class="sheet-handle dark"></div>
+          <div class="success-icon" id="biz-popup-icon" style="background:rgba(108,99,255,0.2);">🚀</div>
+          <h3 id="biz-popup-title" style="color:var(--biz-text);">Deal Published!</h3>
+          <p id="biz-popup-text" style="color:var(--biz-text-2);">Your deal is now live! Customers nearby can see and order it right now.</p>
+          <button class="btn btn-biz" onclick="closeBizPopup();go('biz-dash')">Go to Dashboard</button>
+        </div>
+      </div>
+
+
+    </div><!-- /screen-container -->
+  </div><!-- /phone-frame -->
+</div><!-- /phone-wrap -->
+
+
+<script>
+/* ════════════════════════════════════
+   UNIFIED APP STATE & NAVIGATION
+═══════════════════════════════════════ */
+let currentScreen = 'splash';
+let custHistory = [];
+let selectedRole = null;   // null = no role chosen yet (signup)
+let signinRole   = null;   // null = no role chosen yet (signin)
+let bonusApplied = true;
+let couponApplied = true;
+
+// Cart state
+const cartItems = {
+  'cart-item-1': { qty: 1, base: 1050 },
+  'cart-item-2': { qty: 2, base: 720 }
+};
+
+// Detail state
+let detailData = {
+  pizza:    { title:'Pizza Combo Box', rest:'Napoli Pizza', dist:'0.3 km', discount:'70% OFF', stock:'5 left', time:'6–9 PM', pts:'+120 pts', typeIc:'🍕', typeVal:'2 items', unitPrice:1050, oldPrice:3500, desc:'End-of-day pizza combo — fresh ingredients, made today. Help us reduce waste and enjoy a delicious meal at an amazing price.', img:'pizza.jpg' },
+  sushiset: { title:'Sushi Set Box', rest:'Tokyo Roll', dist:'0.7 km', discount:'50% OFF', stock:'3 left', time:'5–8 PM', pts:'+200 pts', typeIc:'🍣', typeVal:'12 pieces', unitPrice:2600, oldPrice:5200, desc:'Premium sushi set — assorted rolls made fresh this morning. Enjoy at half price tonight!', img:'sushiset.jpg' },
+  bakery:   { title:'Bakery Morning Pack', rest:'Golden Crust', dist:'1.1 km', discount:'60% OFF', stock:'8 left', time:'7–9 PM', pts:'+80 pts', typeIc:'🥐', typeVal:'4 pastries', unitPrice:720, oldPrice:1800, desc:'Freshly baked croissants, muffins and bread — baked today, discounted tonight. Perfect for breakfast tomorrow!', img:'bakery.jpg' },
+  burger:   { title:'Double Burger Meal', rest:'Burger Hub', dist:'0.5 km', discount:'50% OFF', stock:'4 left', time:'6–9 PM', pts:'+100 pts', typeIc:'🍔', typeVal:'2 burgers + fries', unitPrice:1200, oldPrice:2400, desc:'Two juicy burgers with fries — end-of-day special. Fresh patties, all toppings included.', img:'burger.jpg' },
+  salad:    { title:'Caesar Salad Pack', rest:'Green Bowl', dist:'1.4 km', discount:'55% OFF', stock:'6 left', time:'4–7 PM', pts:'+90 pts', typeIc:'🥗', typeVal:'2 portions', unitPrice:900, oldPrice:2000, desc:'Fresh Caesar salad — crisp romaine, house dressing, croutons. Made this morning.', img:'salad.jpg' },
+  asian:    { title:'Ramen & Gyoza Set', rest:'Tokyo Roll', dist:'0.7 km', discount:'45% OFF', stock:'5 left', time:'5–8 PM', pts:'+110 pts', typeIc:'🍜', typeVal:'Ramen + 6 gyoza', unitPrice:1100, oldPrice:2000, desc:'Rich tonkotsu ramen with crispy pan-fried gyoza — a full satisfying meal at an unbeatable price.', img:'asian.jpg' },
+  cake:     { title:'Cake Slice Set', rest:'Sweet Corner', dist:'0.9 km', discount:'40% OFF', stock:'7 left', time:'5–8 PM', pts:'+60 pts', typeIc:'🍰', typeVal:'3 slices', unitPrice:600, oldPrice:1000, desc:'Three assorted cake slices — chocolate, vanilla and carrot cake. Freshly baked today.', img:'cake.jpg' },
+  drinks:   { title:'Juice Bundle', rest:'Fresh Bar', dist:'1.2 km', discount:'30% OFF', stock:'10 left', time:'4–7 PM', pts:'+50 pts', typeIc:'🧃', typeVal:'4 bottles', unitPrice:490, oldPrice:700, desc:'Mixed fruit juice bundle — pressed fresh daily. Great deal to stock up on healthy drinks.', img:'drinks.jpg' },
+};
+let currentDetailQty = 1;
+let currentDetailUnit = 1050;
+
+function go(id) {
+  const prev = document.getElementById(currentScreen);
+  const next = document.getElementById(id);
+  if (!next) return;
+  const nextBody = next.querySelector('.screen-body');
+  if (nextBody) nextBody.scrollTop = 0;
+  prev.classList.remove('active','slide-in','slide-back','fade-up','scale-in');
+  prev.style.display = 'none';
+  next.classList.remove('slide-in','slide-back','fade-up','scale-in');
+  next.classList.add('active','slide-in');
+  next.style.display = 'flex';
+  custHistory.push(currentScreen);
+  currentScreen = id;
+  // Toggle status bar dark mode for business screens
+  const sc = document.querySelector('.screen-container');
+  const statusBar = document.getElementById('status-bar-cust');
+  if (id.startsWith('biz-')) {
+    if (sc) sc.classList.add('biz-mode');
+    if (statusBar) statusBar.classList.add('dark');
+  } else {
+    if (sc) sc.classList.remove('biz-mode');
+    if (statusBar) statusBar.classList.remove('dark');
+  }
+}
+
+function goBack(id) {
+  const prev = document.getElementById(currentScreen);
+  const next = document.getElementById(id);
+  if (!next) return;
+  const nextBody = next.querySelector('.screen-body');
+  if (nextBody) nextBody.scrollTop = 0;
+  prev.classList.remove('active','slide-in','slide-back');
+  prev.style.display = 'none';
+  next.classList.remove('slide-in','slide-back');
+  next.classList.add('active','slide-back');
+  next.style.display = 'flex';
+  if (custHistory.length) custHistory.pop();
+  currentScreen = id;
+  const sc = document.querySelector('.screen-container');
+  const statusBar = document.getElementById('status-bar-cust');
+  if (id.startsWith('biz-')) {
+    if (sc) sc.classList.add('biz-mode');
+    if (statusBar) statusBar.classList.add('dark');
+  } else {
+    if (sc) sc.classList.remove('biz-mode');
+    if (statusBar) statusBar.classList.remove('dark');
+  }
+}
+
+function navTo(id, el) {
+  const nav = el.closest('.bottom-nav');
+  if (nav) nav.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  go(id);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => {
+    t.classList.toggle('active', (i===0&&tab==='signin')||(i===1&&tab==='signup'));
+  });
+  document.getElementById('signin-form').classList.toggle('active', tab==='signin');
+  document.getElementById('signup-form').classList.toggle('active', tab==='signup');
+  // Reset errors on tab switch
+  ['signin','signup'].forEach(f => {
+    const e = document.getElementById(f+'-error');
+    if (e) e.classList.remove('show');
+  });
+}
+
+function unifiedGo(id) {
+  go(id);
+}
+
+function selectSigninRole(role) {
+  signinRole = role;
+  document.getElementById('signin-role-customer').classList.toggle('active', role === 'customer');
+  document.getElementById('signin-role-business').classList.toggle('active', role === 'business');
+  document.getElementById('signin-role-choice').classList.remove('role-error');
+  document.getElementById('signin-role-req').style.display = 'none';
+}
+
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('role-customer').classList.toggle('active', role === 'customer');
+  document.getElementById('role-business').classList.toggle('active', role === 'business');
+  document.getElementById('signup-role-choice').classList.remove('role-error');
+  document.getElementById('signup-role-req').style.display = 'none';
+}
+
+function clearAuthError(form) {
+  document.getElementById(form + '-error').classList.remove('show');
+  if (form === 'signin') {
+    document.getElementById('signin-email').classList.remove('input-error');
+    document.getElementById('signin-password').classList.remove('input-error');
+  } else {
+    document.getElementById('signup-name').classList.remove('input-error');
+    document.getElementById('signup-email').classList.remove('input-error');
+    document.getElementById('signup-password').classList.remove('input-error');
+  }
+}
+
+function showAuthError(form, msg) {
+  const el = document.getElementById(form + '-error');
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+function handleSignIn() {
+  const emailEl = document.getElementById('signin-email');
+  const passEl = document.getElementById('signin-password');
+  const email = emailEl.value.trim();
+  const pass = passEl.value;
+  let valid = true;
+  let errMsg = '';
+
+  emailEl.classList.remove('input-error');
+  passEl.classList.remove('input-error');
+  document.getElementById('signin-role-choice').classList.remove('role-error');
+
+  if (!email) { emailEl.classList.add('input-error'); valid = false; }
+  if (!pass)  { passEl.classList.add('input-error'); valid = false; }
+  if (!signinRole) {
+    document.getElementById('signin-role-choice').classList.add('role-error');
+    valid = false;
+  }
+
+  if (!valid) {
+    if (!email || !pass) errMsg = 'Please enter your email and password.';
+    if (!signinRole) errMsg = !email || !pass
+      ? 'Please enter your email, password, and select an account type.'
+      : 'Please select whether you are a Customer or Business.';
+    showAuthError('signin', errMsg);
+    return;
+  }
+
+  demoLogin(signinRole);
+}
+
+function handleGoogleSignIn() {
+  if (!signinRole) {
+    document.getElementById('signin-role-choice').classList.add('role-error');
+    showAuthError('signin', 'Please select Customer or Business before continuing with Google.');
+    return;
+  }
+  demoLogin(signinRole);
+}
+
+function demoLogin(role) {
+  selectedRole = role;
+  signinRole = role;
+  if (role === 'business') {
+    go('biz-dash');
+  } else {
+    go('prefs');
+  }
+}
+
+function handleSignup() {
+  const nameEl = document.getElementById('signup-name');
+  const emailEl = document.getElementById('signup-email');
+  const passEl = document.getElementById('signup-password');
+  const name = nameEl.value.trim();
+  const email = emailEl.value.trim();
+  const pass = passEl.value;
+  let valid = true;
+
+  nameEl.classList.remove('input-error');
+  emailEl.classList.remove('input-error');
+  passEl.classList.remove('input-error');
+  document.getElementById('signup-role-choice').classList.remove('role-error');
+
+  if (!name)  { nameEl.classList.add('input-error');  valid = false; }
+  if (!email) { emailEl.classList.add('input-error'); valid = false; }
+  if (!pass)  { passEl.classList.add('input-error');  valid = false; }
+  if (!selectedRole) {
+    document.getElementById('signup-role-choice').classList.add('role-error');
+    valid = false;
+  }
+
+  if (!valid) {
+    const missing = [];
+    if (!name)  missing.push('full name');
+    if (!email) missing.push('email');
+    if (!pass)  missing.push('password');
+    if (!selectedRole) missing.push('account type');
+    showAuthError('signup', 'Please provide your ' + missing.join(', ') + '.');
+    return;
+  }
+
+  if (selectedRole === 'business') {
+    go('biz-dash');
+  } else {
+    go('prefs');
+  }
+}
+
+function togglePref(el) { el.classList.toggle('selected'); }
+
+function filterCat(el, cat) {
+  document.querySelectorAll('#home .cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function openDetail(type) {
+  const d = detailData[type] || detailData.pizza;
+  currentDetailQty = 1;
+  currentDetailUnit = d.unitPrice;
+
+  document.getElementById('detail-title').textContent = d.title;
+  document.getElementById('detail-rest').innerHTML = `<i class="fas fa-store" style="color:var(--orange);"></i> ${d.rest} &nbsp;•&nbsp; <i class="fas fa-map-marker-alt" style="color:var(--orange);"></i> ${d.dist}`;
+  document.getElementById('detail-tag-discount').innerHTML = `<i class="fas fa-fire"></i> ${d.discount}`;
+  document.getElementById('detail-tag-stock').textContent = `⚡ ${d.stock}`;
+  document.getElementById('detail-time').textContent = d.time;
+  document.getElementById('detail-pts').textContent = d.pts;
+  document.getElementById('detail-type-ic').textContent = d.typeIc;
+  document.getElementById('detail-type-val').textContent = d.typeVal;
+  document.getElementById('detail-desc').textContent = d.desc;
+  document.getElementById('detail-old-price').textContent = '₸' + d.oldPrice.toLocaleString();
+  document.getElementById('detail-new-price').textContent = '₸' + d.unitPrice.toLocaleString();
+  document.getElementById('detail-qty').textContent = '1';
+  document.getElementById('detail-total-price').textContent = '₸' + d.unitPrice.toLocaleString();
+
+  const img = document.getElementById('detail-img');
+  const emoji = document.getElementById('detail-emoji');
+  img.src = d.img;
+  img.style.display = 'block';
+  emoji.style.display = 'none';
+  img.onerror = function() { this.style.display='none'; emoji.style.display='block'; };
+
+  go('detail');
+}
+
+function changeDetailQty(delta) {
+  currentDetailQty = Math.max(1, currentDetailQty + delta);
+  document.getElementById('detail-qty').textContent = currentDetailQty;
+  document.getElementById('detail-total-price').textContent = '₸' + (currentDetailUnit * currentDetailQty).toLocaleString();
+}
+
+function addToCartAndGo() {
+  go('cart');
+  updateCartTotals();
+}
+
+/* ── CART QUANTITY CONTROLS ── */
+function changeQty(itemId, delta) {
+  const item = cartItems[itemId];
+  item.qty = Math.max(1, item.qty + delta);
+  const el = document.getElementById(itemId);
+  el.querySelector('.qty-num').textContent = item.qty;
+  const price = item.base * item.qty;
+  el.querySelector('.item-price').textContent = '₸' + price.toLocaleString();
+  updateCartTotals();
+}
+
+function updateCartTotals() {
+  let subtotal = 0;
+  Object.values(cartItems).forEach(i => { subtotal += i.base * i.qty; });
+  const discount = couponApplied ? Math.round(subtotal * 0.1) : 0;
+  const bonus = bonusApplied ? 200 : 0;
+  const total = subtotal - discount - bonus;
+
+  document.getElementById('cart-subtotal').textContent = '₸' + subtotal.toLocaleString();
+  document.getElementById('cart-discount').textContent = couponApplied ? '−₸' + discount.toLocaleString() : '₸0';
+  document.getElementById('cart-bonus').textContent = bonusApplied ? '−₸200' : '₸0';
+  document.getElementById('cart-total').textContent = '₸' + total.toLocaleString();
+  document.getElementById('checkout-btn-price').textContent = '₸' + total.toLocaleString();
+}
+
+function toggleBonus() {
+  bonusApplied = !bonusApplied;
+  const toggle = document.getElementById('bonus-toggle');
+  const dot = toggle.querySelector('div');
+  toggle.style.background = bonusApplied ? 'var(--green)' : '#ccc';
+  dot.style.right = bonusApplied ? '3px' : '22px';
+  updateCartTotals();
+}
+
+function applyCoupon() {
+  const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+  if (code === 'SAVE10' || code === 'BAKE20' || code === 'WELCOME15') {
+    couponApplied = true;
+    showToast('Coupon applied! ✅');
+  } else {
+    couponApplied = false;
+    showToast('Invalid coupon code ❌');
+  }
+  updateCartTotals();
+}
+
+/* ── PAYMENT ── */
+function selectPayment(el) {
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function formatCardNum(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,16);
+  let formatted = v.replace(/(.{4})/g,'$1 ').trim();
+  input.value = formatted;
+  updateCardPreview();
+}
+
+function formatExp(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,4);
+  if (v.length >= 3) v = v.substring(0,2) + '/' + v.substring(2);
+  input.value = v;
+}
+
+function updateCardPreview() {
+  const num = document.getElementById('input-cardnum').value || '';
+  document.getElementById('preview-number').textContent = num || '•••• •••• •••• ••••';
+}
+
+function placeOrder() {
+  const cardNum = document.getElementById('input-cardnum').value;
+  const name = document.getElementById('input-name').value;
+  const exp = document.getElementById('input-exp').value;
+  const cvv = document.getElementById('input-cvv').value;
+  if (!cardNum || !name || !exp || !cvv) {
+    showToast('Please fill in all payment details');
+    return;
+  }
+  showSuccessPopup('Order Confirmed! 🎉', 'Your order has been placed. Pick up between 6–9 PM tonight. You earned +120 bonus points! 🌟');
+}
+
+/* ── POPUPS ── */
+function showSuccessPopup(title, text) {
+  document.getElementById('popup-icon').textContent = '✅';
+  document.getElementById('popup-title').textContent = title;
+  document.getElementById('popup-text').textContent = text;
+  document.getElementById('popup-overlay').classList.add('show');
+}
+
+function closePopup() { document.getElementById('popup-overlay').classList.remove('show'); }
+
+function showToast(msg) {
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.style.cssText = 'position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#1A1A2E;color:white;padding:10px 18px;border-radius:50px;font-size:13px;font-weight:600;z-index:999;white-space:nowrap;transition:opacity 0.3s;box-shadow:0 4px 20px rgba(0,0,0,0.2);';
+    document.getElementById('customer-phone').querySelector('.screen-container').appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.opacity = '1';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+}
+
+/* ═════════════════════════════════════
+   BUSINESS NAVIGATION (unified, same phone)
+════════════════════════════════════════ */
+function bizGo(id) { go(id); }
+function bizGoBack(id) { goBack(id); }
+
+function bizNavTo(id, el) {
+  const nav = el.closest('.biz-nav');
+  if (nav) nav.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  go(id);
+}
+
+function bizFilter(el) {
+  const row = el.parentNode;
+  row.querySelectorAll('.biz-cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleBizCat(el) { el.classList.toggle('active'); }
+
+function showBizPublished() {
+  document.getElementById('biz-popup-icon').textContent = '🚀';
+  document.getElementById('biz-popup-title').textContent = 'Deal Published!';
+  document.getElementById('biz-popup-text').textContent = 'Your deal is now live! Customers nearby can see and order it right now.';
+  document.getElementById('biz-popup-overlay').classList.add('show');
+}
+
+function showBizCoupon() {
+  document.getElementById('biz-popup-icon').textContent = '🎟️';
+  document.getElementById('biz-popup-title').textContent = 'Coupon Created!';
+  document.getElementById('biz-popup-text').textContent = 'Your coupon is now active and will be shown to targeted customers.';
+  document.getElementById('biz-popup-overlay').classList.add('show');
+}
+
+function closeBizPopup() { document.getElementById('biz-popup-overlay').classList.remove('show'); }
+
+/* ── LIVE CLOCK ── */
+function updateTime() {
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  const t = `${h}:${m}`;
+  const timeEl = document.querySelector('#status-bar-cust .time');
+  if (timeEl) timeEl.textContent = t;
+}
+updateTime();
+setInterval(updateTime, 30000);
+
+/* ── ANIMATE BIZ BARS ── */
+const bizAnalyticsEl = document.getElementById('biz-analytics');
+if (bizAnalyticsEl) {
+  const bizObserver = new MutationObserver(() => {
+    const isActive = bizAnalyticsEl.classList.contains('active');
+    if (isActive) {
+      bizAnalyticsEl.querySelectorAll('.biz-bar').forEach(b => {
+        const h = b.style.height;
+        b.style.height = '0';
+        setTimeout(() => { b.style.height = h; }, 80);
+      });
+    }
+  });
+  bizObserver.observe(bizAnalyticsEl, { attributes: true, attributeFilter: ['class'] });
+}
+
+/* ── INITIAL CART STATE ── */
+updateCartTotals();
+</script>
+</body>
+</html>
